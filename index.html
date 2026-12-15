@@ -197,16 +197,19 @@ nav a:hover{background:#f5f1ec}nav a[aria-current]{background:#f0ebe4}
 </section>
 
 <style>
-#vision{position:relative;overflow:hidden;background:radial-gradient(120% 95% at 50% 50%,#17263e 0%,#101b2d 55%,#0b111c 100%);text-align:center;min-height:72svh;display:grid;align-content:center;isolation:isolate}
-#vision::before{content:"";position:absolute;inset:-96px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%23cdbba4' stroke-width='1'%3E%3Cpath d='M26 26H70V70H26Z'/%3E%3Cpath d='M48 17L79 48L48 79L17 48Z'/%3E%3Cpath d='M48 17V0M79 48H96M48 79V96M17 48H0M26 26L0 0M70 26L96 0M70 70L96 96M26 70L0 96'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/svg%3E") 0 0/96px 96px;opacity:.17;-webkit-mask:radial-gradient(55% 50% at 50% 50%,rgba(0,0,0,.35),#000 80%);mask:radial-gradient(55% 50% at 50% 50%,rgba(0,0,0,.35),#000 80%);animation:vpat 46s linear infinite;will-change:transform}
-#vision::after{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(26% 32% at 30% 36%,rgba(205,187,164,.20),transparent 70%),radial-gradient(30% 36% at 72% 66%,rgba(70,110,170,.26),transparent 70%);animation:vglow 18s ease-in-out infinite alternate;will-change:transform}
-@keyframes vpat{to{transform:translate3d(96px,96px,0)}}
-@keyframes vglow{0%{transform:translate3d(-7%,-5%,0) scale(1)}100%{transform:translate3d(7%,6%,0) scale(1.12)}}
-@media(prefers-reduced-motion:reduce){#vision::before,#vision::after{animation:none}}
+#vision{position:relative;overflow:hidden;background:radial-gradient(130% 100% at 72% 28%,#1b2c47 0%,#111d31 50%,#0a101b 100%);text-align:center;min-height:72svh;display:grid;align-content:center;isolation:isolate}
+#vision::before{content:"";position:absolute;z-index:-1;top:-35%;right:-12%;width:95%;height:170%;pointer-events:none;background:linear-gradient(104deg,transparent 18%,rgba(214,196,168,.11) 25%,transparent 32%,transparent 40%,rgba(214,196,168,.08) 46%,transparent 52%,transparent 60%,rgba(214,196,168,.06) 65%,transparent 71%);filter:blur(7px);transform-origin:100% 0;animation:vrays 16s ease-in-out infinite alternate}
+#vision::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(95% 85% at 50% 50%,transparent 55%,rgba(5,8,14,.55) 100%),linear-gradient(to bottom,rgba(20,18,17,.7),transparent 16%,transparent 84%,rgba(20,18,17,.7))}
+.vmark{position:absolute;z-index:-1;top:50%;left:clamp(-40px,1vw,30px);height:108%;aspect-ratio:386/600;transform:translateY(-50%);pointer-events:none;-webkit-mask:url(logo-white.png) center/contain no-repeat;mask:url(logo-white.png) center/contain no-repeat;background:linear-gradient(115deg,rgba(203,173,139,.07) 0 40%,rgba(222,190,138,.26) 50%,rgba(203,173,139,.07) 60% 100%) 100% 0/300% 100%;animation:vsheen 11s ease-in-out infinite}
+@keyframes vsheen{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@keyframes vrays{0%{transform:rotate(-4deg);opacity:.55}100%{transform:rotate(4deg);opacity:1}}
+@media(max-width:760px){.vmark{left:50%;height:88%;transform:translate(-50%,-50%);opacity:.7}}
+@media(prefers-reduced-motion:reduce){#vision::before,.vmark{animation:none}}
 #vision small{display:block;font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.3;color:var(--sand);margin-bottom:22px}
 #vision p{margin:0 auto;max-width:30ch;font-size:clamp(26px,3.6vw,44px);font-weight:700;line-height:1.7;color:#f3ede6}
 </style>
 <section id="vision" aria-label="رؤيتنا">
+  <i class="vmark" aria-hidden="true"></i>
   <div class="w">
     <small>رؤيتنا</small>
     <p>بالعلم والقانون تبنى الأمم، وبالممارسة الناتجة من تجاربنا الوفيرة يُعطى لكل ذي حق حقه.</p>
