@@ -383,23 +383,50 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 </section>
 
 <style>
-#journey .lead{max-width:56ch;margin:16px auto 0;text-align:center;color:var(--tx);font-size:clamp(18px,1.9vw,21px)}
-.steps{list-style:none;margin:44px auto 0;padding:22px 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px}
-.steps li{text-align:center;padding:8px 14px}.steps li+li{border-inline-start:1px solid var(--line)}
-.steps b{display:block;font-size:40px;line-height:1.2;color:var(--sand)}
-.steps strong{display:block;font-size:19px;font-weight:600;color:var(--hd)}.steps span{font-size:16px;color:var(--mute)}
-@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.steps li:nth-child(3){border-inline-start:0}}
+#journey h2{text-align:start;font-size:clamp(32px,3.5vw,46px);font-weight:600;line-height:1.55;color:#521717}
+#journey h2::after{content:"";display:block;width:clamp(70px,7.3vw,105px);height:4px;margin-top:6px;border-radius:2px;background:#c9ae82}
+#journey .jl{margin:22px 0 0;font-size:clamp(17px,1.55vw,22px);line-height:1.8;color:#2f2626}
+.jw{margin-top:clamp(40px,5vw,66px);container-type:inline-size}
+.jr{--c:min(121px,10.5vw);display:grid;grid-template-columns:var(--c) 1fr var(--c) 1fr var(--c) 1fr var(--c) 1fr var(--c);align-items:center}
+@supports(width:1cqi){.jr{--c:11.24cqi}}
+.jc{grid-row:1;display:grid;place-items:center;width:var(--c);height:var(--c);border:2px solid #c9ae82;border-radius:50%;background:#fbf8f1}
+.jc.k0{background:#ebe1ce}
+.jc img{width:51%;height:51%;object-fit:contain}
+.ja{grid-row:1;position:relative;height:calc(var(--c)*.15);margin-inline:calc(var(--c)*.07) calc(var(--c)*.05)}
+.ja::before{content:"";position:absolute;top:50%;right:0;left:8px;height:1.5px;margin-top:-.75px;background:#a98a55}
+.ja::after{content:"";position:absolute;top:0;left:0;height:100%;aspect-ratio:18/21;background:#a98a55;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.jn{grid-row:1;align-self:start;justify-self:center;display:grid;place-items:center;width:calc(var(--c)*.342);aspect-ratio:1;margin-top:calc(var(--c)*.055);border-radius:50%;background:#521717;color:#f3ecdd;font:600 calc(var(--c)*.18)/1 "Reem Kufi",Cairo,sans-serif}
+.jt{grid-row:2;justify-self:center;margin-top:calc(var(--c)*.12);text-align:center;white-space:nowrap}
+.jt b{display:block;font:600 max(17px,2.28cqi)/1.55 "Reem Kufi",Cairo,sans-serif;color:#521717}
+.jt span{display:block;font-size:max(14px,1.8cqi);line-height:1.6;color:#636060}
+.jc.k0{grid-column:1}.jc.k1{grid-column:3}.jc.k2{grid-column:5}.jc.k3{grid-column:7}.jc.k4{grid-column:9}
+.k1:not(.jc){grid-column:2}.k2:not(.jc){grid-column:4}.k3:not(.jc){grid-column:6}.k4:not(.jc){grid-column:8}
+@media(max-width:720px){
+  .jr{--c:76px;grid-template-columns:76px 40px 1fr;column-gap:14px;justify-content:start}
+  .jr .k0{grid-row:1}.jr .k1{grid-row:2}.jr .k2{grid-row:4}.jr .k3{grid-row:6}.jr .k4{grid-row:8}
+  .jr .jc.k1{grid-row:3}.jr .jc.k2{grid-row:5}.jr .jc.k3{grid-row:7}.jr .jc.k4{grid-row:9}
+  .jr .jc{grid-column:1}.jr .ja{grid-column:1}.jr .jn{grid-column:2}.jr .jt{grid-column:3}
+  .ja{justify-self:center;width:16px;height:64px;margin:6px 0}
+  .ja::before{top:0;bottom:8px;left:50%;right:auto;width:1.5px;height:auto;margin:0 0 0 -.75px}
+  .ja::after{top:auto;bottom:0;width:100%;height:auto;aspect-ratio:16/14;clip-path:polygon(50% 100%,0 0,100% 0)}
+  .jn{align-self:center;width:40px;margin:0;font-size:20px}
+  .jt{align-self:center;justify-self:start;margin:0;text-align:start;white-space:normal}
+  .jt b{font-size:19px}.jt span{font-size:16px}
+}
 </style>
 <section id="journey">
   <div class="w">
-    <h2>رحلتنا معاً</h2>
-    <p class="lead">نؤمن أن رحلتنا مع كل شريك من شركائنا ستكون فريدة من نوعها، ونحرص على تقديم الخدمات القانونية المتميزة التي تُحقق لهم النجاحات.</p>
-    <ol class="steps panel">
-      <li><b>1</b><strong>خطوة نحو الأمان</strong><span>الاستماع بإهتمام</span></li>
-      <li><b>2</b><strong>خطوة نحو الوضوح</strong><span>عقد اجتماعاً معك</span></li>
-      <li><b>3</b><strong>خطوة نحو الأهداف</strong><span>وضع استراتيجيات العمل</span></li>
-      <li><b>4</b><strong>خطوة نحو النجاح</strong><span>توقيع عقد الشراكة</span></li>
-    </ol>
+    <h2 aria-label="رحلتنا معاً">رحلتنــــــا معـــاً</h2>
+    <p class="jl">نؤمن أن رحلتنا مع كل شريك من شركائنا ستكون فريدة من نوعها، ونحرص على تقديم الخدمات القانونية المتميزة التي تُحقق لهم النجاحات.</p>
+    <div class="jw">
+      <div class="jr">
+        <span class="jc k0"><img src="j-start.webp" alt="" width="152" height="360"></span>
+        <span class="jn k1">1</span><span class="ja k1" aria-hidden="true"></span><span class="jt k1"><b>خطوة نحو الأمان</b><span>الاستماع بإهتمام</span></span><span class="jc k1"><img src="j-safety.webp" alt="" width="308" height="360"></span>
+        <span class="jn k2">2</span><span class="ja k2" aria-hidden="true"></span><span class="jt k2"><b>خطوة نحو الوضوح</b><span>عقد اجتماعاً معك</span></span><span class="jc k2"><img src="j-meeting.webp" alt="" width="360" height="289"></span>
+        <span class="jn k3">3</span><span class="ja k3" aria-hidden="true"></span><span class="jt k3"><b>خطوة نحو الأهداف</b><span>وضع استراتيجيات العمل</span></span><span class="jc k3"><img src="j-goals.webp" alt="" width="334" height="360"></span>
+        <span class="jn k4">4</span><span class="ja k4" aria-hidden="true"></span><span class="jt k4"><b>خطوة نحو النجاح</b><span>توقيع عقد الشراكة</span></span><span class="jc k4"><img src="j-success.webp" alt="" width="360" height="277"></span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -467,7 +494,7 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
   </div>
 </section>
 </main>
-<style>.type,#vision small,.steps b,.steps strong,.brand b,.mnu .l,footer .fn,.qa summary span{font-family:"Reem Kufi",Cairo,sans-serif}</style>
+<style>.type,#vision small,.brand b,.mnu .l,footer .fn,.qa summary span{font-family:"Reem Kufi",Cairo,sans-serif}</style>
 
 <style>
 footer{text-align:center;padding:40px 20px 30px;background:var(--mar);border-top:1px solid var(--line)}
