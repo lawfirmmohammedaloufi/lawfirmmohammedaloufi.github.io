@@ -14,3 +14,23 @@
 .booking a[href$=".html"]:after{content:"";width:7px;height:7px;flex:none;border-left:2px solid #967241;border-bottom:2px solid #967241;transform:rotate(45deg)}
 .booking a[href="./#contact"]{font-size:.95rem}
 .booking a:not(.cta):hover,.booking a:not(.cta):focus-visible{background:#f1e6d5;color:#521717}
+
+header{border-bottom:2px solid #bb975b}
+header .bar{padding:15px 0;gap:12px}
+header .brand{gap:14px;line-height:1.45}
+.brand small,.brand strong{display:block;margin:0}
+.brand small{color:#ead0a3;font-size:.88rem;font-weight:500}
+.brand strong{font-size:clamp(1.13rem,2.45vw,1.45rem);font-weight:700}
+header .bar .office-call,footer #office-preferences{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid #b79360;border-radius:10px;background:#ffffff08;color:#fff9ee;text-decoration:none;margin:0;line-height:1.55;white-space:nowrap}
+header .bar .office-call{font-weight:600;letter-spacing:.04em;font-size:1.04rem}
+.office-call svg,footer svg{color:#edd09a;flex:none}
+header .bar .office-call:hover,footer #office-preferences:hover{background:#ffffff18}
+header a:focus-visible,footer :focus-visible{outline:2px solid #efd2a2;outline-offset:4px}
+footer{border-top:2px solid #bb975b;padding:24px 0}
+footer .wrap{align-items:center;gap:18px}
+.office-info{display:grid;gap:4px;line-height:1.65;border-inline-start:3px solid #c8a66c;padding-inline-start:16px}
+.office-info a{font-weight:700;font-size:1.06rem}
+.office-info span{color:#ead0a3;font-size:.92rem}
+.office-info bdi{letter-spacing:.06em;font-weight:600}
+@media(max-width:610px){footer .wrap{flex-direction:column;text-align:center;gap:14px}.office-info{padding:0;border:0}header .brand{gap:8px}.brand small{font-size:.78rem}.brand strong{font-size:1rem}header .bar .office-call{padding:7px 10px;gap:6px;font-size:.88rem;letter-spacing:0}.bar .office-call svg{width:16px}}
+@media(max-width:385px){header .bar{flex-direction:column;gap:10px;padding:12px 0}header .bar .office-call{width:100%}}
