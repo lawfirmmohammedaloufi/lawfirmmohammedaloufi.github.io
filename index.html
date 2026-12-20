@@ -84,7 +84,24 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 html.has-cur,html.has-cur *{cursor:none!important}
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cur{display:none}}
 </style>
-<style>.read-service a,#guides a{color:#621e20;font-weight:700}.read-service a{text-decoration:underline;text-underline-offset:5px;display:inline-block;padding-block:6px}#guides{background:#fbf8f2;padding:48px 5%;text-align:center}#guides div{max-width:1080px;display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:28px auto 0}#guides a:hover,#guides a:focus-visible{color:#92512c}#guides a{text-decoration:none;font-size:17px;line-height:2;flex:1 1 260px}#guides h2{color:#521717}</style><style>#contact .office-view{display:block;width:100%;max-width:780px;height:auto;margin:32px auto 0;border-radius:12px;border:1px solid var(--bd2)}</style>
+<style>.read-service a,#guides a{color:#621e20;font-weight:700}.read-service a{text-decoration:underline;text-underline-offset:5px;display:inline-block;padding-block:6px}#guides{background:#f6f0e7;padding:clamp(40px,5vw,76px) 5%;text-align:center;color:#521717}
+#guides .guide-label{display:flex;align-items:center;justify-content:center;gap:12px;color:#79572e;font-size:14px;font-weight:700;margin-bottom:8px}
+#guides .guide-label:before,#guides .guide-label:after{content:"";width:34px;height:1px;background:#b6945e}
+#guides h2{color:#521717;line-height:1.5}
+#guides a{text-decoration:none;line-height:1.8;transition:background-color .2s,border-color .2s}
+#guides a:focus-visible{outline:3px solid #936b36;outline-offset:3px}
+#guides>div{max-width:1080px;margin:28px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#guides>div a{display:flex;flex-direction:column;align-items:flex-start;text-align:right;gap:16px;background:#fffdf9;border:1px solid #ddceb7;border-radius:14px;padding:22px;font-size:18px;box-shadow:0 5px 16px #52171708}
+#guides>div a:before{content:"";width:24px;height:24px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394703f' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6'/%3E%3C/svg%3E")}
+#guides>div a:after{content:"";width:10px;height:10px;border-left:2px solid #986e34;border-bottom:2px solid #986e34;transform:rotate(45deg);align-self:flex-end;margin-top:auto}
+#guides>div a:hover,#guides>p a:hover{background:#f2e6d5;border-color:#af8c56}
+#guides>p{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px auto 0}
+#guides>p a{display:grid;place-items:center;padding:10px 22px;border-radius:9px;border:1px solid #ad8a56;font-size:16px}
+#guides>p a:first-child{background:#521717;color:#fff;border-color:#521717}
+#guides>p a:first-child:hover{background:#702727}
+@media(max-width:850px){#guides>div{grid-template-columns:1fr;gap:12px;margin-top:20px}#guides>div a{flex-direction:row;align-items:center;font-size:16px;gap:14px;padding:16px}#guides>div a:before{flex:none;width:21px;height:21px}#guides>div a:after{align-self:center;flex:none;margin:0 auto 0 0}#guides>p{margin-top:18px}#guides>p a{flex:1 1 220px;padding:10px;font-size:15px}}
+@media(max-width:760px){#guides{padding-bottom:82px}}
+</style><style>#contact .office-view{display:block;width:100%;max-width:780px;height:auto;margin:32px auto 0;border-radius:12px;border:1px solid var(--bd2)}</style>
 <link rel="stylesheet" href="metrics.css">
 <script src="metrics.js?v=592e8ff" defer></script>
 </head>
@@ -201,7 +218,7 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
     <a class="brand" href="#top" aria-label="مكتب المحامي محمد سلوم العوفي – الرئيسية"><i class="tile" aria-hidden="true"><i class="mark"></i></i><span class="ar"><small>مكتب المحامي</small><b>محمد سلوم العوفي</b><em>للمحاماة والاستشارات القانونية</em></span><span class="en" lang="en" aria-hidden="true"><b>MOHAMMED SALLOM ALOUFI</b><em>LAW &amp; LEGAL CONSULTATIONS</em></span></a>
     <button class="hbtn" id="menu" aria-expanded="false" aria-controls="mnu" aria-label="فتح القائمة"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="nav" aria-label="أقسام الموقع">
-      <a href="#top">الرئيسية</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="blog.html">المدونة</a><a href="#journey">رحلتنا معاً</a><a href="#accreditations">الإعتمادات</a><a href="#contact">تواصل معنا</a>
+      <a href="#top">الرئيسية</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#journey">رحلتنا معاً</a><a href="blog.html">المدونة</a><a href="#accreditations">الإعتمادات</a><a href="#contact">تواصل معنا</a>
     </nav>
     <a class="lang" href="en.html" hreflang="en" lang="en">English</a>
     <a class="pbtn" href="https://lawfirmmohammedaloufi.github.io/profile.pdf" target="_blank" rel="noopener" aria-label="الملف التعريفي (PDF)"><svg class="fi"><use href="#fa-pdf"/></svg><span>الملف التعريفي</span></a>
@@ -210,7 +227,7 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 <div class="mnu" id="mnu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="قائمة التنقل">
   <i class="mark mlogo" aria-hidden="true"></i>
   <button class="x" id="mclose" aria-label="إغلاق القائمة"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <a class="l" href="#top" style="--i:0">الرئيسية</a><a class="l" href="#about" style="--i:1">من نحن</a><a class="l" href="#services" style="--i:2">خدماتنا</a><a class="l" href="blog.html" style="--i:3">المدونة القانونية</a><a class="l" href="#journey" style="--i:3">رحلتنا معاً</a><a class="l" href="#accreditations" style="--i:4">الإعتمادات</a><a class="l" href="#contact" style="--i:5">تواصل معنا</a>
+  <a class="l" href="#top" style="--i:0">الرئيسية</a><a class="l" href="#about" style="--i:1">من نحن</a><a class="l" href="#services" style="--i:2">خدماتنا</a><a class="l" href="#journey" style="--i:3">رحلتنا معاً</a><a class="l" href="blog.html" style="--i:3">المدونة القانونية</a><a class="l" href="#accreditations" style="--i:4">الإعتمادات</a><a class="l" href="#contact" style="--i:5">تواصل معنا</a>
   <div class="ct">
     <a href="https://wa.me/966530491979" target="_blank" rel="noopener"><svg class="fi"><use href="#fa-wa"/></svg>واتساب</a>
     <a href="tel:+966530491979"><svg class="fi"><use href="#fa-phone"/></svg><bdi dir="ltr">+966 53 049 1979</bdi></a>
@@ -476,7 +493,7 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
   .jt b{font-size:19px}.jt span{font-size:16px}
 }
 </style>
-<section id="guides"><h2>المدونة القانونية</h2><div><a href="commercial-register.html">متى يكفي الاستعلام عن السجل التجاري ومتى تطلب مستخرجًا أو إفادة؟</a><a href="wages.html">كيف أجهز مطالبة بأجور متأخرة؟</a><a href="debt.html">كيف أرتب مستندات المطالبة بدين؟</a></div><p style="margin:28px auto 0"><a href="blog.html">جميع المقالات القانونية</a> &nbsp; · &nbsp; <a href="government.html">دليل الخدمات والمصادر الحكومية</a></p></section>
+
 <section id="journey">
   <div class="w">
     <h2 aria-label="رحلتنا معاً">رحلتنــــــا معـــاً</h2>
@@ -505,6 +522,7 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 .acc figcaption{padding-top:14px;font-size:18px;font-weight:600;line-height:1.7}
 @media(max-width:820px){.acc{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section id="guides"><span class="guide-label">أحدث المقالات</span><h2>المدونة القانونية</h2><div><a href="commercial-register.html">متى يكفي الاستعلام عن السجل التجاري ومتى تطلب مستخرجًا أو إفادة؟</a><a href="wages.html">كيف أجهز مطالبة بأجور متأخرة؟</a><a href="debt.html">كيف أرتب مستندات المطالبة بدين؟</a></div><p><a href="blog.html">جميع المقالات القانونية</a><a href="government.html">دليل الخدمات والمصادر الحكومية</a></p></section>
 <section id="accreditations">
   <div class="w">
     <h2>الإعتمادات</h2>
