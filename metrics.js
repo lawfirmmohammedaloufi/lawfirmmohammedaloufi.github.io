@@ -11,29 +11,38 @@
   const path = location.pathname;
   const group = path === '/' || path === '/index.html' ? 'home' : path === '/en.html' ? 'english' :
     ['/claim.html','/debt.html','/wages.html'].includes(path) ? 'guide' : 'service';
-  const info = {page_location:location.origin + ({home:'/',english:'/en.html',guide:'/guides',service:'/services'})[group],
-    page_title:'Aloufi | '+group, page_referrer:'', allow_google_signals:false, allow_ad_personalization_signals:false};
-  function tag(){window.dataLayer.push(arguments)}
+  let frame=null,ready=false,pending=[];
+  function send(method){
+    if(!active)return;
+    if(!ready){pending.push(method);return}
+    frame.contentWindow.postMessage({method},location.origin);
+  }
   function start(){
     if(active)return;
     active = true;
-    window['ga-disable-'+id] = false;
-    window.dataLayer = window.dataLayer || [];
-    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_personalization:'denied',ad_user_data:'denied'});
-    tag('js',new Date());
-    tag('set',info);
-    tag('config',id,{...info,send_page_view:false,cookie_domain:'none',cookie_flags:'SameSite=Lax;Secure'});
-    tag('event','page_view',{...info,send_to:id});
-    const script = document.createElement('script');
-    script.async = true;
-    script.referrerPolicy = 'no-referrer';
-    script.src = 'https://www.googletagmanager.com/gtag/js?id='+id;
-    document.head.append(script);
+    // Load the tag in a document with a neutral URL and title, and no referring URL.
+    frame=document.createElement('iframe');
+    frame.hidden=true;
+    frame.title='Analytics';
+    frame.referrerPolicy='no-referrer';
+    frame.src='/metrics-frame.html#'+group;
+    document.body.append(frame);
   }
+  window.addEventListener('message',e=>{
+    if(active&&frame&&e.origin===location.origin&&e.source===frame.contentWindow&&e.data==='metrics-ready'){
+      ready=true;
+      pending.splice(0).forEach(send);
+    }
+  });
   function stop(){
-    window['ga-disable-'+id] = true;
-    const reload = active;
-    active = false;
+    active=false;
+    ready=false;
+    pending=[];
+    if(frame){
+      frame.contentWindow['ga-disable-'+id]=true;
+      frame.remove();
+      frame=null;
+    }
     try {
       for(const item of document.cookie.split(';')){
         const name = item.trim().split('=')[0];
@@ -41,7 +50,7 @@
           document.cookie = name+'=; Path=/; Max-Age=0; SameSite=Lax; Secure';
       }
     } catch {}
-    if(reload)location.reload();
+
   }
   function choose(value,save=true){
     if(save){try{localStorage.setItem(key,value)}catch{}}
@@ -59,7 +68,7 @@
     const a=e.target.closest('a[href]');
     if(!a)return;
     const method=a.protocol==='tel:'?'phone':a.protocol==='mailto:'?'email':a.hostname==='wa.me'?'whatsapp':null;
-    if(method)tag('event','contact_click',{...info,send_to:id,method});
+    if(method)send(method);
   },true);
   if(startChoice==='yes')start();
   else if(startChoice!=='no')panel.hidden=false;

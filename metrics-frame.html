@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Aloufi</title>
+</head><body><script>
+(()=>{
+  'use strict';
+  const id='G-D74NT8YP8H', group=location.hash.slice(1);
+  if(window.parent===window||!['home','english','service','guide'].includes(group))return;
+  const consent=()=>{try{return localStorage.getItem('office.metrics.v1')==='yes'}catch{return false}};
+  if(!consent())return;
+  document.title='Aloufi | '+group;
+  const info={page_location:location.origin+({home:'/',english:'/en.html',guide:'/guides',service:'/services'})[group],
+    page_title:document.title,page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false};
+  window.dataLayer=[];
+  function tag(){window.dataLayer.push(arguments)}
+  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_personalization:'denied',ad_user_data:'denied'});
+  tag('js',new Date());
+  tag('set',info);
+  tag('config',id,{...info,cookie_domain:'none',cookie_flags:'SameSite=Lax;Secure'});
+  window.addEventListener('message',e=>{
+    if(e.source!==parent||e.origin!==location.origin||!consent())return;
+    const method=e.data?.method;
+    if(['phone','whatsapp','email'].includes(method))tag('event','contact_click',{...info,send_to:id,method});
+  });
+  const script=document.createElement('script');
+  script.async=true;
+  script.referrerPolicy='no-referrer';
+  script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  document.head.append(script);
+  parent.postMessage('metrics-ready',location.origin);
+})();
+</script></body></html>
