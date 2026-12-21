@@ -36,3 +36,10 @@ footer .wrap{align-items:center;gap:18px}
 @media(max-width:385px){header .bar{flex-direction:column;gap:10px;padding:12px 0}header .bar .office-call{width:100%}}
 
 .office-icon{flex:none;vertical-align:middle}.booking a[href^="tel:"] span{display:inline-flex;align-items:center;gap:7px}.booking .office-icon,.departments .office-icon{color:#946e36}.booking .cta .office-icon{color:#fff}.booking a.cta{gap:10px}.booking a[href$=".html"]:after{width:8px;height:8px;border-radius:1px}
+
+.booking a.cta,.booking a[href^="tel:"],header .bar a.office-call{border:1px solid currentColor;border-radius:12px;background:#fff;color:#521717}
+.booking a.cta{color:#116547;min-height:50px}
+.booking a.cta:hover{background:#eff9f4}
+.booking a[href^="tel:"]:hover,header .bar a.office-call:hover{background:#fff9f4;color:#521717}
+.booking .office-icon,.booking .cta .office-icon,.departments .office-icon,header .bar .office-call .office-icon{color:inherit}
+.booking .office-icon{width:17px;height:17px}.booking .cta .office-icon{width:22px;height:22px}
