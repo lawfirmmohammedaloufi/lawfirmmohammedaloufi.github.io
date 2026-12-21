@@ -34,3 +34,5 @@ footer .wrap{align-items:center;gap:18px}
 .office-info bdi{letter-spacing:.06em;font-weight:600}
 @media(max-width:610px){footer .wrap{flex-direction:column;text-align:center;gap:14px}.office-info{padding:0;border:0}header .brand{gap:8px}.brand small{font-size:.78rem}.brand strong{font-size:1rem}header .bar .office-call{padding:7px 10px;gap:6px;font-size:.88rem;letter-spacing:0}.bar .office-call svg{width:16px}}
 @media(max-width:385px){header .bar{flex-direction:column;gap:10px;padding:12px 0}header .bar .office-call{width:100%}}
+
+.office-icon{flex:none;vertical-align:middle}.booking a[href^="tel:"] span{display:inline-flex;align-items:center;gap:7px}.booking .office-icon,.departments .office-icon{color:#946e36}.booking .cta .office-icon{color:#fff}.booking a.cta{gap:10px}.booking a[href$=".html"]:after{width:8px;height:8px;border-radius:1px}
