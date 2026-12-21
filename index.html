@@ -589,10 +589,28 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 #contact .btns a:hover,#contact .btns a:focus-visible{border-color:#a58656;background:#faf3e6}
 #contact .btns .fi{width:46px;height:46px;padding:13px;color:#eacc97;background:#521717;border-radius:12px}
 #contact .btns small{display:block;color:#79562e;font-size:14px;font-weight:600;margin-bottom:3px}
-#contact .btns bdi{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#contact .btns a>span{display:block;flex:1 1 0%;min-width:0;text-align:start}
+#contact .btns bdi{display:block;width:100%;white-space:nowrap;line-height:1.65;font-variant-numeric:tabular-nums}
+html[dir="rtl"] #contact .btns bdi{text-align:right}
+#contact .hours bdi{white-space:nowrap}
 #contact .btns a[href^="mailto"] bdi{font-size:.94em}
 @media(max-width:850px){#contact .btns a{padding:15px;gap:12px}#contact .btns .fi{width:40px;height:40px;padding:11px}}
-@media(max-width:725px){#contact .btns{grid-template-columns:1fr;gap:12px;margin-top:24px;max-width:490px}#contact .btns a{padding:14px}#contact{padding-bottom:94px}}
+@media(max-width:760px){
+#contact{padding-block:44px 124px}
+#contact .hours{margin-top:10px;gap:6px;font-size:clamp(14px,3.6vw,16px)}
+#contact .btns{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:10px;margin-top:22px;max-width:490px}
+#contact .btns a{padding:12px 14px;gap:12px;line-height:1.5}
+#contact .btns small{margin-bottom:2px}
+#contact .btns a[href^="mailto"] bdi{font-size:clamp(12px,3.65vw,15px)}
+#contact .btns a[href*="maps"] span{font-size:clamp(13px,3.85vw,15px)}
+#contact .btns a{scroll-margin-block:90px 205px}
+}
+@media(max-width:370px){
+#contact .w{padding-inline:12px}
+#contact .btns a{padding:11px 9px;gap:8px}
+#contact .btns .fi{width:34px;height:34px;padding:9px}
+}
+@media(max-width:310px){#contact .btns bdi{white-space:normal;overflow-wrap:anywhere}}
 </style>
 <section id="contact">
   <div class="w">
@@ -630,7 +648,19 @@ footer p{margin:0}
 
 .totop{position:fixed;z-index:14;bottom:20px;right:20px;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--btn);color:var(--btn-tx);opacity:0;pointer-events:none;transition:opacity .25s}.totop.on{opacity:1;pointer-events:auto}
 .dock{display:none}
-@media(max-width:760px){.totop{bottom:calc(84px + env(safe-area-inset-bottom))}body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}.dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;z-index:15;inset-inline:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(75,21,21,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}.dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--bd2)}.dock a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dock .fi{width:19px;height:19px}}
+@media(max-width:760px){
+.totop{bottom:calc(84px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(73px + env(safe-area-inset-bottom))}
+.dock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;position:fixed;z-index:15;inset-inline:0;bottom:0;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#fffcf6;border-top:1px solid #e2d5c2;box-shadow:0 -4px 18px #3917150e}
+.dock a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px;border-radius:13px;text-decoration:none;color:#fff;background:#521717;font:700 clamp(15px,4vw,17px)/1.5 Cairo,sans-serif;touch-action:manipulation}
+.dock a[href^="https://wa.me"]{background:#126348}
+.dock a:active{filter:brightness(.87)}
+.dock a:focus-visible{outline:2px solid #976b2f;outline-offset:2px}
+.dock .fi{width:19px;height:19px;display:block}
+.dock a:last-child .fi{width:23px;height:23px}
+#contact .btns a[href^="https://wa.me"] .fi{background:#126348;color:white;padding:9px}
+#contact .btns a[href^="tel:"] .fi{color:white}
+}
 </style>
 <footer>
   <div class="fr">
