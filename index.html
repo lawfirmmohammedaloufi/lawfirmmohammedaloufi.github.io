@@ -101,7 +101,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
 #guides>p a:first-child:hover{background:#702727}
 @media(max-width:850px){#guides>div{grid-template-columns:1fr;gap:12px;margin-top:20px}#guides>div a{flex-direction:row;align-items:center;font-size:16px;gap:14px;padding:16px}#guides>div a:before{flex:none;width:21px;height:21px}#guides>div a:after{align-self:center;flex:none;margin:0 auto 0 0}#guides>p{margin-top:18px}#guides>p a{flex:1 1 220px;padding:10px;font-size:15px}}
 @media(max-width:760px){#guides{padding-bottom:82px}}
-</style><style>#contact .office-view{display:block;width:100%;max-width:780px;height:auto;margin:32px auto 0;border-radius:12px;border:1px solid var(--bd2)}</style>
+</style>
 <link rel="stylesheet" href="metrics.css">
 <script src="metrics.js?v=592e8ff" defer></script>
 <style>
@@ -167,15 +167,27 @@ header.stuck{background:none}
 header{transition:transform .55s cubic-bezier(.76,0,.24,1)}header.hide{transform:translateY(-115%)}
 .nb,.brand .tile,.brand .mark{transition:height .45s cubic-bezier(.22,1,.36,1),border-radius .3s,box-shadow .3s}
 header.stuck .nb{height:66px}header.stuck .brand .tile{height:50px}header.stuck .brand .mark{height:36px}
-.mnu{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:90px 24px 40px;background:var(--mar);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
+.mnu{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;padding:calc(24px + env(safe-area-inset-top)) 6% calc(28px + env(safe-area-inset-bottom));background:var(--mar);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s;overflow-y:auto;overscroll-behavior:contain}
 .mnu.open{opacity:1;visibility:visible}
-.mnu .l{display:block;padding:6px 18px;font:600 clamp(28px,8vw,40px)/1.45 Cairo,sans-serif;color:var(--hd);text-decoration:none;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s,color .2s;transition-delay:calc(var(--i)*55ms)}
-.mnu.open .l{opacity:1;transform:none}.mnu .l:hover,.mnu .l[aria-current]{color:var(--sand)}
-.mnu .x{position:absolute;top:18px;left:18px;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--bd2);border-radius:50%;background:none;color:var(--hd);cursor:pointer}
-.mnu .x:hover{border-color:var(--sand);color:var(--sand)}
-.mnu .mlogo{position:absolute;top:22px;right:22px;height:44px;color:var(--sand)}
-.mnu .ct{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font:500 16px/1.6 Cairo,sans-serif}
-.mnu .ct a{display:flex;align-items:center;gap:8px;color:#e3ccad;text-decoration:none;min-height:44px}.mnu .ct .fi{width:16px;height:16px}
+.mnu .menu-panel{width:min(100%,570px);margin-block:auto;flex:none}
+.mnu .menu-head,.mnu .l,.mnu .ct a{display:flex;align-items:center;gap:14px}
+.mnu .menu-head{padding-bottom:clamp(16px,3vh,30px);border-bottom:1px solid var(--bd2);margin-bottom:12px}
+.mnu .mlogo{height:58px;color:var(--sand);flex:none}
+.mnu .menu-name{display:grid;font:700 clamp(17px,3vw,24px)/1.55 Cairo,sans-serif}
+.mnu .menu-name small{color:#e3ccad;font-size:.71em;font-weight:500}
+.mnu .x{display:grid;place-items:center;flex:none;margin-inline-start:auto;width:44px;height:44px;border:1px solid var(--bd2);border-radius:50%;background:transparent;color:var(--hd);cursor:pointer}
+.mnu .l{justify-content:space-between;font:600 clamp(18px,2.8vw,23px)/1.55 Cairo,sans-serif;min-height:50px;padding:clamp(10px,1.45vh,18px) 16px;text-decoration:none;border-radius:10px;color:var(--hd)}
+.mnu .l:after{content:"";width:9px;height:9px;border-block-end:2px solid var(--sand);border-inline-end:2px solid var(--sand);transform:rotate(45deg)}
+html[dir=ltr] .mnu .l:after{transform:rotate(-45deg)}
+.mnu .l[aria-current],.mnu .l:hover,.mnu .ct a:hover,.mnu .x:hover{background:#ffffff10;color:#efd3a3}
+.mnu .l[aria-current]{box-shadow:inset 0 0 0 1px var(--bd2)}
+.mnu .l:focus:not(:focus-visible){outline:none}
+.mnu .ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:20px;border-top:1px solid var(--line)}
+.mnu .ct a{justify-content:center;gap:8px;color:#f3e5cf;text-decoration:none;min-height:48px;padding:7px 4px;font:600 clamp(13px,2vw,16px)/1.5 Cairo,sans-serif;border:1px solid var(--bd2);border-radius:10px}
+.mnu .ct .fi{width:16px;height:16px;color:var(--sand)}
+@media(max-width:410px){.mnu{padding-inline:4%}.mnu .mlogo{height:44px}.mnu .menu-head{gap:10px}.mnu .ct a{gap:4px;font-size:12px}.mnu .ct{gap:6px}}
+@media(max-width:340px){.mnu .ct{grid-template-columns:1fr}}
+@media(max-height:680px) and (min-width:540px){.mnu .menu-links{display:grid;grid-template-columns:1fr 1fr;gap:4px}.mnu .l{font-size:16px}}
 .nb{position:relative;display:flex;align-items:center;gap:8px;max-width:1140px;height:78px;margin:0 auto;padding:0 12px 0 14px;background:#fffdf9;color:#521717;border-radius:8px;box-shadow:0 6px 26px rgba(0,0,0,.13);font-family:Cairo,sans-serif}
 header.stuck .nb{border-radius:0 0 8px 8px;box-shadow:0 8px 26px rgba(0,0,0,.28)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
@@ -236,15 +248,15 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
   </div>
 </header>
 <div class="mnu" id="mnu" data-lenis-prevent role="dialog" aria-modal="true" aria-label="قائمة التنقل">
-  <i class="mark mlogo" aria-hidden="true"></i>
-  <button class="x" id="mclose" aria-label="إغلاق القائمة"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <a class="l" href="#top" style="--i:0">الرئيسية</a><a class="l" href="#about" style="--i:1">من نحن</a><a class="l" href="#services" style="--i:2">خدماتنا</a><a class="l" href="#journey" style="--i:3">رحلتنا معاً</a><a class="l" href="blog.html" style="--i:3">المدونة القانونية</a><a class="l" href="#accreditations" style="--i:4">الإعتمادات</a><a class="l" href="#contact" style="--i:5">تواصل معنا</a>
-  <div class="ct">
+  <div class="menu-panel"><div class="menu-head"><i class="mark mlogo" aria-hidden="true"></i><div class="menu-name"><small>مكتب المحامي</small>محمد سلوم العوفي</div>
+  <button class="x" id="mclose" aria-label="إغلاق القائمة"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="menu-links"><a class="l" href="#top" style="--i:0">الرئيسية</a><a class="l" href="#about" style="--i:1">من نحن</a><a class="l" href="#services" style="--i:2">خدماتنا</a><a class="l" href="#journey" style="--i:3">رحلتنا معاً</a><a class="l" href="blog.html" style="--i:3">المدونة القانونية</a><a class="l" href="#accreditations" style="--i:4">الإعتمادات</a><a class="l" href="#contact" style="--i:5">تواصل معنا</a></div>
+<div class="ct">
     <a href="https://wa.me/966530491979" target="_blank" rel="noopener"><svg class="fi"><use href="#fa-wa"/></svg>واتساب</a>
     <a href="tel:+966530491979"><svg class="fi"><use href="#fa-phone"/></svg><bdi dir="ltr">+966 53 049 1979</bdi></a>
     <a href="https://lawfirmmohammedaloufi.github.io/profile.pdf" target="_blank" rel="noopener"><svg class="fi"><use href="#fa-pdf"/></svg>الملف التعريفي</a>
     <a href="en.html" hreflang="en" lang="en">English</a>
-  </div>
+  </div></div>
 </div>
 <div class="strip"></div>
 
@@ -549,15 +561,15 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 
 <style>
 #clients{padding-bottom:0}
-#clients .clogo{display:block;width:auto;height:clamp(110px,11.6vw,146px);margin:0 auto clamp(28px,3.4vw,42px)}
+#clients .clogo{display:block;height:clamp(74px,9vw,102px);color:#c9ae82;margin:0 auto 20px}
 .ban{border-radius:clamp(16px,1.8vw,26px);background:var(--mar);padding:clamp(30px,3.6vw,46px) clamp(22px,5.6vw,72px);text-align:center}
 .ban h2{font-size:clamp(28px,3.1vw,38px);font-weight:600;line-height:1.5;color:#f3ecdd}
 .ban p{margin:10px auto 0;font-size:clamp(16px,1.6vw,21px);line-height:1.85;color:#e6dac4}
 </style>
 <section id="clients">
   <div class="w">
-    <img class="clogo" src="logo-color.svg" alt="" width="107" height="168">
     <div class="ban">
+      <i class="mark clogo" aria-hidden="true"></i>
       <h2>عملاؤنا وشركاؤنا:</h2>
       <p>تلتزم سياسة المكتب التزاماً راسخاً بالسرية التامة لقائمة العملاء والشركاء باعتبارها مبدأً أصيلاً من مبادئنا، وبناءً عليه، يُحظر الكشف عن أي معلومات تخصهم إلا في الحدود الضيقة والضرورية التي تقتضيها مصلحة العمل وإتمام المهام الموكلة إلينا.</p>
     </div>
@@ -566,24 +578,27 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 </section>
 
 <style>
-.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;max-width:780px;margin:38px auto 0}
-.btns a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:10px 18px;border:1px solid var(--bd2);border-radius:6px;text-decoration:none;font-size:17px;font-weight:600;color:var(--hd);text-align:center;transition:background .15s,border-color .15s}
-.btns a:hover{background:var(--soft);border-color:var(--hd)}
-.btns .fi{width:18px;height:18px;color:var(--ic)}
-.icons{display:flex;justify-content:center;gap:10px;margin-top:30px}
-.icons a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--ink)}
-.icons a:hover{background:var(--soft)}
-@media(max-width:620px){.btns{grid-template-columns:minmax(0,1fr)}}
+#contact .hours{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 0;color:#68513d;font-size:16px;font-weight:600}
+#contact .hours .fi{color:#966e38}
+#contact .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:920px;margin:32px auto 0}
+#contact .btns a{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid #dfcfb7;border-radius:14px;text-decoration:none;font-size:clamp(15px,1.6vw,17px);line-height:1.65;font-weight:600;color:#521717;background:#fffdf9;text-align:start;box-shadow:0 4px 14px #39171506;transition:background .2s,border-color .2s}
+#contact .btns a:hover,#contact .btns a:focus-visible{border-color:#a58656;background:#faf3e6}
+#contact .btns .fi{width:46px;height:46px;padding:13px;color:#eacc97;background:#521717;border-radius:12px}
+#contact .btns small{display:block;color:#79562e;font-size:14px;font-weight:600;margin-bottom:3px}
+#contact .btns bdi{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+#contact .btns a[href^="mailto"] bdi{font-size:.94em}
+@media(max-width:850px){#contact .btns a{padding:15px;gap:12px}#contact .btns .fi{width:40px;height:40px;padding:11px}}
+@media(max-width:725px){#contact .btns{grid-template-columns:1fr;gap:12px;margin-top:24px;max-width:490px}#contact .btns a{padding:14px}#contact{padding-bottom:94px}}
 </style>
 <section id="contact">
   <div class="w">
     <h2>تواصل معنا</h2>
-    <img class="office-view" src="office-madinah.jpg" width="1318" height="742" loading="lazy" decoding="async" alt="مكتب المحامي محمد سلوم العوفي في المدينة المنورة">
+    <p class="hours"><svg class="fi" aria-hidden="true"><use href="#fa-clock"/></svg>ساعات العمل <bdi dir="ltr">09:00 – 20:00</bdi></p>
     <div class="btns">
-      <a href="https://wa.me/966530491979" target="_blank" rel="noopener"><svg class="fi"><use href="#fa-wa"/></svg>واتساب <bdi dir="ltr">+966 53 049 1979</bdi></a>
-      <a href="tel:+966530491979"><svg class="fi"><use href="#fa-phone"/></svg>الهاتف <bdi dir="ltr">+966 53 049 1979</bdi></a>
-      <a href="mailto:mohammed.s.aloufi@gmail.com"><svg class="fi"><use href="#fa-mail"/></svg><bdi dir="ltr">mohammed.s.aloufi@gmail.com</bdi></a>
-      <a href="https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A+%D9%85%D8%AD%D9%85%D8%AF+%D8%B3%D9%84%D9%88%D9%85+%D8%A7%D9%84%D8%B9%D9%88%D9%81%D9%8A+%D9%84%D9%84%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9+%D9%88%D8%A7%D9%84%D8%A5%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9%E2%80%AD/@24.4834407,39.6359106,17z/data=!3m1!4b1!4m6!3m5!1s0x15bdbfbb5d7ced71:0xeb254634775bfb85!8m2!3d24.4834408!4d39.6310397!16s%2Fg%2F11mshqnfmg" target="_blank" rel="noopener"><svg class="fi"><use href="#fa-pin"/></svg>المدينة المنورة - ابو عوف بلازا- الدور 7</a>
+      <a href="https://wa.me/966530491979" target="_blank" rel="noopener"><svg class="fi"><use href="#fa-wa"/></svg><span><small>واتساب</small><bdi dir="ltr">+966 53 049 1979</bdi></span></a>
+      <a href="tel:+966530491979"><svg class="fi"><use href="#fa-phone"/></svg><span><small>الهاتف</small><bdi dir="ltr">+966 53 049 1979</bdi></span></a>
+      <a href="mailto:mohammed.s.aloufi@gmail.com"><svg class="fi"><use href="#fa-mail"/></svg><span><small>البريد الإلكتروني</small><bdi dir="ltr">mohammed.s.aloufi@gmail.com</bdi></span></a>
+      <a href="https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%85%D9%8A+%D9%85%D8%AD%D9%85%D8%AF+%D8%B3%D9%84%D9%88%D9%85+%D8%A7%D9%84%D8%B9%D9%88%D9%81%D9%8A+%D9%84%D9%84%D9%85%D8%AD%D8%A7%D9%85%D8%A7%D8%A9+%D9%88%D8%A7%D9%84%D8%A5%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9%E2%80%AD/@24.4834407,39.6359106,17z/data=!3m1!4b1!4m6!3m5!1s0x15bdbfbb5d7ced71:0xeb254634775bfb85!8m2!3d24.4834408!4d39.6310397!16s%2Fg%2F11mshqnfmg" target="_blank" rel="noopener"><svg class="fi"><use href="#fa-pin"/></svg><span><small>موقع المكتب</small>المدينة المنورة، أبو عوف بلازا، الدور السابع</span></a>
     </div>
   </div>
 </section>
@@ -654,7 +669,8 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   const follow=()=>{cx+=(x-cx)*.3;cy+=(y-cy)*.3;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(follow)};follow();
 }
 const menu=document.getElementById('menu'),nav=document.getElementById('nav'),mnu=document.getElementById('mnu'),mclose=document.getElementById('mclose');
-const setMenu=o=>{mnu.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(lenis)o?lenis.stop():lenis.start();if(o)setTimeout(()=>mnu.querySelector('.l').focus(),60);else menu.focus({preventScroll:true})};
+const setMenu=o=>{mnu.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(lenis)o?lenis.stop():lenis.start();if(o){mnu.scrollTop=0;requestAnimationFrame(()=>{if(mnu.classList.contains('open'))mclose.focus({preventScroll:true})})}else menu.focus({preventScroll:true})};
+mnu.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const last=mnu.querySelector('.ct a:last-child');if(e.shiftKey&&document.activeElement===mclose){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();mclose.focus()}});
 menu.addEventListener('click',()=>setMenu(true));mclose.addEventListener('click',()=>setMenu(false));
 mnu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mnu.classList.contains('open'))setMenu(false)});
