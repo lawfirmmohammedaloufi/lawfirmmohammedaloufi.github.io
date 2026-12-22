@@ -31,7 +31,7 @@
     frame.hidden=true;
     frame.title='Analytics';
     frame.referrerPolicy='no-referrer';
-    frame.src='/metrics-frame.html?v=blog1#'+group;
+    frame.src='/metrics-frame.html?v=gtm1#'+group;
     document.body.append(frame);
   }
   window.addEventListener('message',e=>{
