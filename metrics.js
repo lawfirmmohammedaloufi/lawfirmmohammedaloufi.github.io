@@ -9,8 +9,14 @@
   let active = false;
   // Keep specific legal interests, query strings and contact destinations out of reports.
   const path = location.pathname;
+  const article = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).some(node=>{
+    try {
+      const data=JSON.parse(node.textContent);
+      return [data].concat(data?.['@graph'] || []).some(item=>['Article','BlogPosting'].includes(item?.['@type']));
+    } catch { return false; }
+  });
   const group = path === '/' || path === '/index.html' ? 'home' : path === '/en.html' ? 'english' :
-    ['/claim.html','/debt.html','/wages.html'].includes(path) ? 'guide' : 'service';
+    path === '/blog.html' ? 'blog' : article ? 'guide' : 'service';
   let frame=null,ready=false,pending=[];
   function send(method){
     if(!active)return;
@@ -25,7 +31,7 @@
     frame.hidden=true;
     frame.title='Analytics';
     frame.referrerPolicy='no-referrer';
-    frame.src='/metrics-frame.html#'+group;
+    frame.src='/metrics-frame.html?v=blog1#'+group;
     document.body.append(frame);
   }
   window.addEventListener('message',e=>{
@@ -39,7 +45,7 @@
     ready=false;
     pending=[];
     if(frame){
-      frame.contentWindow['ga-disable-'+id]=true;
+      try { frame.contentWindow['ga-disable-'+id]=true; } catch {}
       frame.remove();
       frame=null;
     }

@@ -8,11 +8,11 @@
 (()=>{
   'use strict';
   const id='G-D74NT8YP8H', group=location.hash.slice(1);
-  if(window.parent===window||!['home','english','service','guide'].includes(group))return;
+  if(window.parent===window||!['home','english','service','guide','blog'].includes(group))return;
   const consent=()=>{try{return localStorage.getItem('office.metrics.v1')==='yes'}catch{return false}};
   if(!consent())return;
   document.title='Aloufi | '+group;
-  const info={page_location:location.origin+({home:'/',english:'/en.html',guide:'/guides',service:'/services'})[group],
+  const info={page_location:location.origin+({home:'/',english:'/en.html',blog:'/blog.html',guide:'/guides',service:'/services'})[group],
     page_title:document.title,page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false};
   window.dataLayer=[];
   function tag(){window.dataLayer.push(arguments)}
