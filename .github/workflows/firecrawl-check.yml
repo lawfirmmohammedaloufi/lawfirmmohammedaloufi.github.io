@@ -1,0 +1,26 @@
+name: Firecrawl website check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify Firecrawl connection and scrape homepage
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          if [ -z "$FIRECRAWL_API_KEY" ]; then
+            echo 'Missing FIRECRAWL_API_KEY repository secret'
+            exit 1
+          fi
+          curl --silent --show-error --fail --max-time 90 \
+            -X POST https://api.firecrawl.dev/v2/scrape \
+            -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
+            -H 'Content-Type: application/json' \
+            -d '{"url":"https://lawfirmmohammedaloufi.github.io/","formats":["markdown"],"onlyMainContent":true}' \
+            -o "$RUNNER_TEMP/firecrawl.json"
+          jq -e '.success == true and (.data.markdown | type == "string" and length > 0)' "$RUNNER_TEMP/firecrawl.json" >/dev/null
+          echo 'Firecrawl connection and homepage scrape succeeded.'
