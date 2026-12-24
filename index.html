@@ -160,7 +160,17 @@ html.has-cur,html.has-cur *{cursor:none!important}
 .maps-rating .gcount{font:600 12px/1.5 Cairo,sans-serif;text-align:start}
 @media(max-width:760px){.fab{width:48px;height:48px}.fab .fi{width:25px;height:25px}.floating-links{gap:9px;left:calc(12px + env(safe-area-inset-left));bottom:calc(84px + env(safe-area-inset-bottom))}.maps-rating .gscore{padding:5px 8px}.maps-rating .gmark{padding:0 7px}.maps-rating .gmark svg{width:23px;height:23px}.maps-rating .gstars svg{width:72px}}
 </style>
-</head>
+<style>
+#services:not(.interactive) .service-search,#services [hidden]{display:none!important}
+.service-search{display:flex;max-width:640px;margin:24px auto 0;align-items:center;gap:10px}
+.service-search input{flex:1;min-width:0;border:1px solid var(--bd2);border-radius:12px;padding:10px 14px;background:white;color:var(--ink);font:400 16px/1.8 Cairo,sans-serif}
+.service-search button{background:transparent;border:0;color:var(--hd);font:600 15px Cairo,sans-serif;min-height:44px}
+.service-search input::-webkit-search-cancel-button{display:none}
+#services .tabs{margin-top:16px}
+#service-count{color:var(--hd);text-align:center;margin:14px auto 0}
+#service-count:empty{margin:0}
+@media(max-width:899px){#services .tabs{flex-wrap:wrap;justify-content:center;margin-inline:0;padding:0;gap:6px}#services .tabs button{min-height:44px;font-size:14px;padding:6px 10px}}
+</style></head>
 <body class="office-home">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -344,7 +354,7 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
   <div class="w">
     <h2 class="sr">خدماتنا المهنية</h2>
     <p class="type" aria-hidden="true"><b id="typed">المصالحة والتقاضي</b><span class="car"></span></p>
-    <p class="tag">كن أحد شركائنا لنصل معاً إلى آفاق حلول قانونية واسعة.. تدير أعمالك وتحفظ حقوقك بخبرة ترتكز ممارستها المعايير المهنية العالية</p>
+    <p class="tag">ابحث باسم الخدمة أو بكلمة تصف موضوعك، ثم اختر الخدمة للاطلاع على تفاصيلها.</p>
   </div>
 </section>
 
@@ -445,8 +455,12 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
   <div class="w">
     <h2>خدماتنا المهنية</h2>
     <p class="lead">كن أحد شركائنا لنصل معاً إلى آفاق حلول قانونية واسعة.. تدير أعمالك وتحفظ حقوقك بخبرة ترتكز ممارستها المعايير المهنية العالية</p>
-    <div class="tabs" role="toolbar" aria-label="تصفية الخدمات حسب المجال"><button type="button" aria-pressed="true" data-cat="all">جميع الخدمات <b>16</b></button><button type="button" aria-pressed="false" data-cat="lit">التقاضي والاستشارات <b>4</b></button><button type="button" aria-pressed="false" data-cat="biz">المال والأعمال <b>4</b></button><button type="button" aria-pressed="false" data-cat="crim">الجنائية والإدارية <b>3</b></button><button type="button" aria-pressed="false" data-cat="ind">الأفراد والممتلكات <b>5</b></button></div>
-    <div class="svx">
+    <div class="service-search" role="search">
+      <input id="service-query" type="search" aria-label="البحث في الخدمات" placeholder="ابحث في الخدمات مثل العقود أو التركات" autocomplete="off">
+      <button type="button" hidden>مسح البحث</button>
+    </div>
+    <div class="tabs" role="group" aria-label="تصفية الخدمات حسب المجال"><button type="button" aria-pressed="true" data-cat="all">جميع الخدمات <b>16</b></button><button type="button" aria-pressed="false" data-cat="lit">التقاضي والاستشارات <b>4</b></button><button type="button" aria-pressed="false" data-cat="biz">المال والأعمال <b>4</b></button><button type="button" aria-pressed="false" data-cat="crim">الجنائية والإدارية <b>3</b></button><button type="button" aria-pressed="false" data-cat="ind">الأفراد والممتلكات <b>5</b></button></div>
+    <p id="service-count" role="status"></p><div class="svx">
       <div class="list">
 <details class="qa" id="s-litigation" data-cat="lit"><summary><svg aria-hidden="true" class="ic"><use href="#i-shake"/></svg><span>المصالحة والتقاضي</span><i aria-hidden="true"></i></summary><ol>
         <li>تقديم الدعم القانوني لتسوية الخلافات عن طريق الصلح.</li>
@@ -747,6 +761,7 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 const menu=document.getElementById('menu'),nav=document.getElementById('nav'),mnu=document.getElementById('mnu'),mclose=document.getElementById('mclose');
 const setMenu=o=>{mnu.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o){mnu.scrollTop=0;requestAnimationFrame(()=>{if(mnu.classList.contains('open'))mclose.focus({preventScroll:true})})}else menu.focus({preventScroll:true})};
 mnu.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const last=mnu.querySelector('.ct a:last-child');if(e.shiftKey&&document.activeElement===mclose){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();mclose.focus()}});
+addEventListener('resize',()=>{if(mnu.classList.contains('open')&&!menu.getClientRects().length)setMenu(false)});
 menu.addEventListener('click',()=>setMenu(true));mclose.addEventListener('click',()=>setMenu(false));
 mnu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mnu.classList.contains('open'))setMenu(false)});
@@ -780,16 +795,36 @@ const show=d=>{cur=d;qs.forEach(q=>q.classList.toggle('on',q===d));const s=d.que
   sdl.innerHTML='';sdl.append(d.querySelector('ol').cloneNode(true));
   sdw.href='https://wa.me/966530491979?text='+encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن: '+sdt.textContent)};
 qs.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{if(wide.matches)e.preventDefault();show(d)}));
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.cat;
-  qs.forEach(q=>q.hidden=!(c==='all'||q.dataset.cat===c));
-  if(!cur||cur.hidden)show(qs.find(q=>!q.hidden))}));
-show(qs[0]);
+const field=document.getElementById('service-query'),clear=field.nextElementSibling,status=document.getElementById('service-count');
+const normalize=s=>s.normalize('NFKD').replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).toLowerCase().trim();
+const entries=qs.map(q=>[q,normalize([...q.querySelectorAll('summary,li')].map(el=>el.textContent).join(' '))]);
+const tabs=[...document.querySelectorAll('.tabs button')];
+let category='all';
+function refresh(){
+  const words=normalize(field.value).split(/\s+/);
+  const hits=entries.filter(([,t])=>words.every(w=>t.includes(w))).map(([q])=>q);
+  for(const tab of tabs){
+    const key=tab.dataset.cat;
+    tab.setAttribute('aria-pressed',key===category);
+    tab.querySelector('b').textContent=hits.filter(q=>key==='all'||key===q.dataset.cat).length;
+  }
+  const visible=hits.filter(q=>category==='all'||q.dataset.cat===category);
+  qs.forEach(q=>q.hidden=!visible.includes(q));
+  clear.hidden=!field.value;
+  list.parentElement.hidden=!visible.length;
+  status.textContent=!visible.length?(hits.length?'لا توجد نتائج في هذا المجال. اختر جميع الخدمات.':'لم نجد خدمة مطابقة. جرّب كلمة أخرى.'):(field.value?'عدد الخدمات المطابقة '+visible.length.toLocaleString('ar-SA'):'');
+  if(visible.length&&(!cur||cur.hidden))show(visible[0]);
+}
+tabs.forEach(tab=>tab.addEventListener('click',()=>{category=tab.dataset.cat;refresh()}));
+field.addEventListener('input',refresh);
+clear.onclick=()=>{field.value='';category='all';refresh();field.focus()};
+addEventListener('pageshow',refresh);
+refresh();
 document.getElementById('services').classList.add('interactive');
 const revealService=()=>{
   const target=qs.find(q=>q.id===location.hash.slice(1));
   if(!target)return;
-  if(target.hidden)document.querySelector('.tabs button[data-cat="all"]').click();
+  if(target.hidden){field.value='';category='all';refresh()}
   show(target);
   if(!wide.matches)target.open=true;
   target.scrollIntoView({block:'start'});
