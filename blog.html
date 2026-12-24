@@ -42,11 +42,19 @@
 .archive-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,30%);gap:16px;margin-bottom:26px}
 .archive-tools select{width:100%;display:block;background:white;color:#521717;font:inherit;border:1px solid #bda882;border-radius:10px;padding:8px 12px;margin-top:8px;min-height:50px}
 @media(max-width:640px){.archive-tools{grid-template-columns:1fr;gap:10px}}
+</style><style>
+#posts article[hidden]{display:none!important}
+#posts{scroll-margin-top:100px}
+#pages:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:28px auto}
+#pages a,#pages span{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 9px;box-sizing:border-box;border:1px solid #ddceca;border-radius:9px;color:#521717;font-weight:700;text-decoration:none}
+#pages [aria-current],#pages a:hover,#pages a:focus-visible{background:#521717;color:white;border-color:#521717}
+#pages [aria-disabled]{color:#776b68;border-color:#eee6e3}
+@media(max-width:600px){#pages a[data-number],#pages span[data-number]{display:none}}
 </style></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="./"><img alt="" width="36" height="56" src="logo-white.png"><span><small>مكتب المحامي</small> <strong>محمد سلوم العوفي</strong></span></a><a class="office-call" href="tel:+966530491979" aria-label="اتصل بالمكتب 053 049 1979"><!-- Font Awesome Free by @fontawesome, CC BY 4.0, https://fontawesome.com --><svg class="office-icon" width="19" height="19" aria-hidden="true" fill="currentColor" viewBox="0 0 512 512"><path d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z"/></svg><bdi dir="ltr">053 049 1979</bdi></a></div></header>
 <main><div class="top"><div class="wrap"><nav><a href="./">الرئيسية</a> &nbsp; / &nbsp; <a href="government.html">دليل الجهات الحكومية</a></nav><h1>المدونة القانونية</h1><p>مقالات عملية في الأنظمة السعودية للأفراد والمنشآت، مع أمثلة توضيحية وروابط للخدمات والمصادر الرسمية.</p></div></div>
-<div class="wrap archive"><div class="archive-tools"><div><label for="find">البحث في المقالات</label><input type="search" id="find" placeholder="ابحث بالموضوع أو التصنيف" autocomplete="off"></div><div id="topic-wrap" hidden><label for="topic">المجال القانوني</label><select id="topic"><option value="">جميع المجالات</option></select></div></div><div id="matches" hidden><span role="status"></span><button type="button">عرض الكل</button></div><p hidden id="empty" role="status">لم نجد مقالًا مطابقًا. جرّب كلمة أخرى.</p><div id="posts">
+<div class="wrap archive"><div class="archive-tools"><div><label for="find">البحث في المقالات</label><input type="search" id="find" placeholder="ابحث بالموضوع أو التصنيف" autocomplete="off"></div><div id="topic-wrap" hidden><label for="topic">المجال القانوني</label><select id="topic"><option value="">جميع المجالات</option></select></div></div><div id="matches" hidden><span role="status"></span><button type="button">عرض الكل</button></div><p hidden id="empty" role="status">لم نجد مقالًا مطابقًا. جرّب كلمة أخرى.</p><div id="posts" tabindex="-1" role="region" aria-label="المقالات">
 <article><small>علاقات العمل</small><h2><a href="worker-relocation.html">هل يستطيع صاحب العمل نقلك إلى فرع يتطلب تغيير سكنك؟</a></h2><p>طُلب منك مباشرة العمل في مدينة أخرى. أول ما تحتاج إلى معرفته هو مدة المهمة وما إذا كانت تستلزم انتقال محل إقامتك.</p></article>
 <article><small>الأحوال الشخصية</small><h2><a href="custody-travel-days.html">كيف تُحسب مدة السفر بالمحضون عند تعدد الرحلات؟</a></h2><p>قد تكون الرحلة قصيرة، لكن مجموع أيام السفر خارج المملكة خلال السنة يغيّر الموافقة المطلوبة.</p></article>
 <article><small>حوالة الحق</small><h2><a href="assignment-notice.html">وصل إشعار بتحويل مستحقات المورد إلى شركة أخرى، لمن تسدد؟</a></h2><p>عندما تتغيّر جهة المطالبة بثمن توريد، افحص انتقال الحق قبل تعديل حساب المستفيد في نظام المدفوعات.</p></article>
@@ -138,6 +146,7 @@
 <article><small>المطالبات المالية</small><h2><a href="debt.html">كيف أرتب مستندات المطالبة بدين؟</a></h2><p>قد يتكون ملف الدين من عقد وتحويلات ومحادثات تمتد لأشهر. رتّبها بحيث يجيب كل مستند عن سؤال محدد حول أصل الدين أو موعده أو المبلغ المتبقي.</p></article>
 <article><small>التقاضي</small><h2><a href="claim.html">كيف أكتب ملخصًا لدعواي قبل الاستشارة؟</a></h2><p>يساعد ملخص من صفحة واحدة على تحديد موضوع النزاع والقرار المطلوب. احتفظ بالتفاصيل في مرفقات مرتبة، واجعل الوقائع الرئيسية قابلة للمراجعة من أول قراءة.</p></article>
 </div>
+<nav id="pages" hidden aria-label="صفحات المدونة"></nav>
 <section class="consult" aria-labelledby="consult-title" id="consult">
 <h2 id="consult-title">هل تحتاج إلى استشارة بشأن حالتك؟</h2>
 <p>لترتيب موعد مع مكتب المحامي محمد سلوم العوفي في المدينة المنورة، اسأل عن المواعيد والأتعاب دون إرسال مستندات أو بيانات خاصة في رسالتك الأولى.</p>
@@ -159,18 +168,69 @@
  for(const [,,g] of items)counts.set(g,(counts.get(g)||0)+1);
  for(const [g,n] of counts)topic.add(new Option(g+' ('+n.toLocaleString('ar-SA')+')',g));
  topic.parentElement.hidden=false;
- topic.addEventListener('change',filter);
- function filter(){
-   const query=normalize(input.value),words=query.split(/\s+/);
-   let n=0;
-   for(const [a,t,g] of items){a.hidden=(topic.value!==''&&topic.value!==g)||!words.every(w=>t.includes(w));if(!a.hidden)n++}
-   bar.hidden=!query&&!topic.value;
-   bar.firstElementChild.textContent='عدد النتائج '+n.toLocaleString('ar-SA');
-   document.getElementById('empty').hidden=n>0;
+ const pages=document.getElementById('pages'),posts=document.getElementById('posts');
+ const size=10,number=n=>n.toLocaleString('ar-SA-u-nu-arab');
+ function address(page){
+   const url=new URL(location.href);
+   if(page===1)url.searchParams.delete('page');
+   else url.searchParams.set('page',page);
+   url.hash='';
+   return url;
  }
+ function render(requested,action){
+   const query=normalize(input.value),words=query.split(/\s+/);
+   const results=items.filter(([,t,g])=>(!topic.value||topic.value===g)&&words.every(w=>t.includes(w)));
+   const total=Math.ceil(results.length/size);
+   const page=Math.max(1,Math.min(total,Number.isSafeInteger(requested)?requested:1));
+   const visible=new Set(results.slice((page-1)*size,page*size));
+   for(const item of items)item[0].hidden=!visible.has(item);
+   bar.hidden=!query&&!topic.value;
+   bar.firstElementChild.textContent='عدد النتائج '+number(results.length);
+   document.getElementById('empty').hidden=results.length>0;
+   pages.replaceChildren();
+   pages.hidden=total<2;
+   posts.setAttribute('aria-label','المقالات، الصفحة '+number(page)+' من '+number(total||1));
+   function link(label,target,numeric=false){
+     const active=target===page,disabled=target<1||target>total;
+     const el=document.createElement(active||disabled?'span':'a');
+     el.textContent=label;
+     if(numeric){el.dataset.number='';el.setAttribute('aria-label','الصفحة '+label)}
+     if(active)el.setAttribute('aria-current','page');
+     else if(disabled)el.setAttribute('aria-disabled','true');
+     else {el.href=address(target);el.dataset.page=target}
+     pages.append(el);
+   }
+   if(total>1){
+     link('السابق',page-1);
+     const first=Math.max(1,Math.min(page-2,total-4));
+     for(let i=first;i<=Math.min(first+4,total);i++)link(number(i),i,true);
+     const info=document.createElement('bdi');
+     info.textContent=number(page)+' من '+number(total);
+     pages.append(info);
+     link('التالي',page+1);
+   }
+   if(action)history[action]({...history.state,blogSearch:input.value,blogTopic:topic.value},'',address(page));
+ }
+ function restore(){
+   input.value=history.state?.blogSearch||'';
+   topic.value=history.state?.blogTopic||'';
+   render(Number(new URL(location.href).searchParams.get('page')));
+ }
+ function filter(){render(1,'replaceState')}
+ pages.addEventListener('click',event=>{
+   const a=event.target.closest('a[data-page]');
+   if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button)return;
+   event.preventDefault();
+   render(Number(a.dataset.page),'pushState');
+   posts.focus({preventScroll:true});
+   posts.scrollIntoView({block:'start'});
+ });
+ topic.addEventListener('change',filter);
  input.addEventListener('input',filter);
  bar.querySelector('button').onclick=()=>{input.value='';topic.value='';filter();input.focus()};
- addEventListener('pageshow',filter);
+ addEventListener('popstate',restore);
+ addEventListener('pageshow',restore);
+ restore();
 })();
 </script>
 <footer><div class="wrap"><div class="office-info"><a href="./">مكتب المحامي محمد سلوم العوفي</a><a class="site-map" href="sitemap.html">خريطة الموقع</a><span>ترخيص المحاماة رقم <bdi dir="ltr">461618</bdi></span></div><button type="button" id="office-preferences"><svg aria-hidden="true" class="office-icon" width="21" height="21" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity="0" d="M11 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM19 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/></g></svg>إعدادات ملفات الارتباط</button></div></footer>
