@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://lawfirmmohammedaloufi.github.io/sitemap.xml
 Sitemap: https://lawfirmmohammedaloufi.github.io/sitemap.txt
+Sitemap: https://lawfirmmohammedaloufi.github.io/sitemap-pages.xml
