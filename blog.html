@@ -36,10 +36,14 @@
 .consult .private-note svg{vertical-align:middle;width:17px;margin-inline-end:6px}
 .consult .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .consult a{display:flex;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;padding:10px 14px;font-weight:700;line-height:1.6;text-decoration:none}
-.consult .options a{background:#601d22;color:white;border-radius:12px;justify-content:center;flex-wrap:wrap;gap:4px 9px}
-.consult .options a:first-child{background:#096247}
-.consult bdi{white-space:nowrap;border-right:1px solid #d6b679;padding-right:10px}
-.consult .options a:hover{filter:brightness(1.14)}
+.consult .options a{--tone:#601d22;flex-direction:column;justify-content:center;gap:3px;padding:16px 6px;min-width:0;color:#521717;background:#fffefa;border:1px solid #dfd0ba;border-radius:16px;box-shadow:0 3px 10px #52201008;font-size:1rem;line-height:1.55}
+.consult .options a:first-child{--tone:#106348}
+.consult .options .channel-icon{box-sizing:content-box;width:20px;height:20px;padding:11px;border-radius:50%;background:var(--tone);color:white;margin-bottom:5px}
+.consult .options a:first-child svg{width:24px;height:24px;padding:9px}
+.consult .options small,.consult .options bdi{font-size:.88rem;font-weight:600;color:var(--tone);line-height:1.6}
+.consult .options bdi{white-space:nowrap;font-variant-numeric:tabular-nums}
+.consult .options a:is(:hover,:focus-visible){border-color:var(--tone)}
+.consult .options a:active{background:#f7f2eb}
 .consult nav{display:grid;margin-top:20px;border:1px solid #d4bf9c;background:#fff;border-radius:14px}
 .consult nav a{color:#601d22;text-align:start;font-size:.96rem}
 .consult nav a+a{border-top:1px solid #e8dece}
@@ -47,8 +51,8 @@
 .consult nav a:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-inline-start:auto}
 .consult nav a:hover{background:#f7f2eb;border-radius:12px}
 .consult a:focus-visible{outline:3px solid #986f38;outline-offset:3px}
-@media(max-width:680px){.consult .options{grid-template-columns:1fr}}
-@media(max-width:360px){.consult .options a{font-size:.9rem;padding-inline:6px}}
+@media(max-width:310px){.consult .options{grid-template-columns:1fr}}
+@media(min-width:680px){.consult .options a{display:grid;grid-template-columns:48px auto;column-gap:14px;text-align:start;padding:18px}.consult .options .channel-icon{grid-row:1/3;margin:0}}
 </style><style>
 .archive #find{margin-bottom:0;min-height:50px}
 .archive-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,30%);gap:16px;margin-bottom:26px}
@@ -449,7 +453,7 @@
 <h2 id="consult-title">احجز استشارة قانونية</h2>
 <p>لطلب استشارة قانونية، نرحّب بتواصلكم معنا عبر القنوات التالية.</p>
 <p class="private-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>نحفظ سرية ما نطّلع عليه بحكم مهنتنا، ونصون ما تُؤتمن عليه ذمتنا.</p>
-<div class="options"><a href="https://wa.me/966530491979?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9.%20%D9%85%D8%A7%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21l1.4-5A9.4 9.4 0 1 1 8 19.9Z M8 8q0 6 8 8l1-2-3-1-1 1-3-3 1-1-1-3Z"/></svg>طلب موعد عبر واتساب</a><a href="tel:+966530491979"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4l4-2 3 6-2 2q2 4 6 6l2-2 6 3-2 4Q6 20 3 4Z"/></svg>اتصل بالمكتب<bdi dir="ltr">053 049 1979</bdi></a></div>
+<div class="options"><a href="https://wa.me/966530491979?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9.%20%D9%85%D8%A7%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F" target="_blank" rel="noopener noreferrer"><!-- Font Awesome Free by @fontawesome, CC BY 4.0, https://fontawesome.com --><svg class="channel-icon" fill="currentColor" width="21" height="21" aria-hidden="true" viewBox="-6 25 460 460"><path d="M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>طلب موعد</span> <small>عبر واتساب</small></a><a href="tel:+966530491979"><!-- Font Awesome Free by @fontawesome, CC BY 4.0, https://fontawesome.com --><svg class="channel-icon" width="19" height="19" aria-hidden="true" fill="currentColor" viewBox="0 0 512 512"><path d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z"/></svg><span>اتصل بالمكتب</span> <bdi dir="ltr">053 049 1979</bdi></a></div>
 <nav aria-label="خدمات المكتب"><a href="contracts.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 21H4V3h13v5M8 8h5m-5 4h3m1 5 7-7 2 2-7 7-3 1Z"/></svg>صياغة العقود ومراجعتها</a><a href="labor.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h18v13H3ZM8 7V4h8v3M3 12h18m-9 0v2"/></svg>القضايا العمالية</a><a href="./#contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>موقع المكتب وساعات العمل</a></nav>
 </section></div></main>
 <script>
