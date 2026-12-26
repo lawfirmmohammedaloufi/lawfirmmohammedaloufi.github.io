@@ -984,13 +984,13 @@
      pages.append(el);
    }
    if(total>1){
-     link('السابق',page-1);
+     link('',page-1);{const e=pages.lastElementChild;e.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';e.setAttribute('aria-label','الصفحة السابقة');e.title='الصفحة السابقة'}
      const first=Math.max(1,Math.min(page-2,total-4));
      for(let i=first;i<=Math.min(first+4,total);i++)link(number(i),i,true);
      const info=document.createElement('bdi');
      info.textContent=number(page)+' من '+number(total);
      pages.append(info);
-     link('التالي',page+1);link('',page===total?total+1:total);{const e=pages.lastElementChild;e.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7l-5 5 5 5"/><path d="M18 7l-5 5 5 5"/></svg>';e.setAttribute('aria-label','الصفحة الأخيرة');e.title='الصفحة الأخيرة'}
+     link('',page+1);{const e=pages.lastElementChild;e.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';e.setAttribute('aria-label','الصفحة التالية');e.title='الصفحة التالية'}link('',page===total?total+1:total);{const e=pages.lastElementChild;e.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7l-5 5 5 5"/><path d="M18 7l-5 5 5 5"/></svg>';e.setAttribute('aria-label','الصفحة الأخيرة');e.title='الصفحة الأخيرة'}
    }
    if(action)history[action]({...history.state,blogSearch:input.value,blogTopic:topic.value},'',address(page));
  }
