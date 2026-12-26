@@ -990,7 +990,7 @@
      const info=document.createElement('bdi');
      info.textContent=number(page)+' من '+number(total);
      pages.append(info);
-     link('التالي',page+1);
+     link('التالي',page+1);link('الأخيرة',page===total?total+1:total);
    }
    if(action)history[action]({...history.state,blogSearch:input.value,blogTopic:topic.value},'',address(page));
  }
