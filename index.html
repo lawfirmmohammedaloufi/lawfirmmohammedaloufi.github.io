@@ -460,7 +460,7 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
       <input id="service-query" type="search" aria-label="البحث في الخدمات" placeholder="ابحث في الخدمات مثل العقود أو التركات" autocomplete="off">
       <button type="button" hidden>مسح البحث</button>
     </div>
-    <div class="tabs" role="group" aria-label="تصفية الخدمات حسب المجال"><button type="button" aria-pressed="true" data-cat="all">جميع الخدمات <b>16</b></button><button type="button" aria-pressed="false" data-cat="lit">التقاضي والاستشارات <b>4</b></button><button type="button" aria-pressed="false" data-cat="biz">المال والأعمال <b>4</b></button><button type="button" aria-pressed="false" data-cat="crim">الجنائية والإدارية <b>3</b></button><button type="button" aria-pressed="false" data-cat="ind">الأفراد والممتلكات <b>5</b></button></div>
+    <div class="tabs" role="group" aria-label="تصفية الخدمات حسب المجال"><button type="button" aria-pressed="true" data-cat="all">جميع الخدمات <b>16</b></button><button type="button" aria-pressed="false" data-cat="lit">التقاضي والاستشارات <b>4</b></button><button type="button" aria-pressed="false" data-cat="biz">التجارية والمالية <b>4</b></button><button type="button" aria-pressed="false" data-cat="crim">الجنائية والإدارية <b>3</b></button><button type="button" aria-pressed="false" data-cat="ind">الأفراد والممتلكات <b>5</b></button></div>
     <p id="service-count" role="status"></p><div class="svx">
       <div class="list">
 <details class="qa" id="s-litigation" data-cat="lit"><summary><svg aria-hidden="true" class="ic"><use href="#i-shake"/></svg><span>المصالحة والتقاضي</span><i aria-hidden="true"></i></summary><ol>
@@ -788,7 +788,7 @@ const onScroll=()=>{const y=scrollY,d=y-lastY;hdr.classList.toggle('stuck',y>80)
   if(Math.abs(d)>6)lastY=y;ticking=false};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 /* services: tabs + master/detail */
-{const CAT={lit:"التقاضي والاستشارات",biz:"المال والأعمال",crim:"الجنائية والإدارية",ind:"الأفراد والممتلكات"},list=document.querySelector('.svx .list'),qs=[...list.querySelectorAll('.qa')],wide=matchMedia('(min-width:900px)');
+{const CAT={lit:"التقاضي والاستشارات",biz:"التجارية والمالية",crim:"الجنائية والإدارية",ind:"الأفراد والممتلكات"},list=document.querySelector('.svx .list'),qs=[...list.querySelectorAll('.qa')],wide=matchMedia('(min-width:900px)');
 const sdi=document.getElementById('sdi'),sdc=document.getElementById('sdc'),sdt=document.getElementById('sdt'),sdl=document.getElementById('sdl'),sdw=document.getElementById('sdw');
 let cur=null;
 const show=d=>{cur=d;qs.forEach(q=>q.classList.toggle('on',q===d));const s=d.querySelector('summary');
