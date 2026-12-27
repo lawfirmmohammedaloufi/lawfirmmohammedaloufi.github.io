@@ -2,5 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://aloufilaw.com/sitemap.xml
-Sitemap: https://aloufilaw.com/sitemap.txt
-Sitemap: https://aloufilaw.com/sitemap-pages.xml

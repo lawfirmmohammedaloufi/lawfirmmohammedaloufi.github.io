@@ -1,115 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://aloufilaw.com/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
-<url><loc>https://aloufilaw.com/en.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
-<url><loc>https://aloufilaw.com/litigation.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/consult.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/contracts.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/enforcement.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/commercial.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/companies.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/banking.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/civil.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/criminal.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/cyber.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/admin.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/personal.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/estates.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/realestate.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/labor.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/medical.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/wages.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/debt.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/claim.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/government.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/blog.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-<url><loc>https://aloufilaw.com/commercial-register.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/real-estate-ad-license.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/contractor-fixed-price.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/service-certificate.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/family-interim-support.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/digital-message-extract.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/lease-broker-commission.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/correct-personal-data.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/custom-order-return.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/deposit-withdrawal.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/annual-leave-cash.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/online-delivery-delay.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-<url><loc>https://aloufilaw.com/sitemap.html</loc><lastmod>2026-12-24</lastmod><priority>0.3</priority></url>
-<url><loc>https://aloufilaw.com/sale-trial.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/lost-sale-sample.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/market-price-sale.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-credit-start.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-title-condition.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-delivery-cost.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-accessories.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-quantity-shortfall.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-warehouse-access.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-destruction.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-visible-defect.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sale-inspection-clause.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/second-probation.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/estate-before-division.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/partial-payment-witness.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/stop-direct-marketing.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/agreed-damages.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/engagement-gifts.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/online-invoice-details.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/employee-noncompete.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/broker-purpose-funds.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/proof-payment-link.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/evidence-agreement.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/conflicting-delivery-records.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/judicial-admission-scope.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/private-signature-response.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/sender-attribution.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/merchant-ledger-consumer.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/merchant-books-conflict.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/request-shared-document.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/document-nonproduction.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/commercial-access.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/forgery-specifics.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/digital-verification.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/witness-written-price.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/family-loan-proof.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/urgent-witness.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/prior-rent-ruling.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/criminal-civil-facts.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/urgent-site-inspection.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/expert-mandate.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/expert-deposit.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/expert-disclosure.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/expert-dissent.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://aloufilaw.com/expert-prior-case.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://aloufilaw.com/zakat-tax.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-consult.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-contracts.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-companies.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-claims.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-family.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-appeals.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-complaints.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-estates.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-realestate.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-elitigation.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-labor.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-criminal.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-civil.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-enforcement.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-realestate.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-personal.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-zakat-tax.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-commercial.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-consult.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-contracts.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-companies.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-claims.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-family.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-appeals.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-complaints.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-estates.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-realestate.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-elitigation.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/srv-criminal.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://aloufilaw.com/en-srv-criminal.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://aloufilaw.com/</loc></url>
+  <url><loc>https://aloufilaw.com/en.html</loc></url>
+  <url><loc>https://aloufilaw.com/litigation.html</loc></url>
+  <url><loc>https://aloufilaw.com/consult.html</loc></url>
+  <url><loc>https://aloufilaw.com/contracts.html</loc></url>
+  <url><loc>https://aloufilaw.com/enforcement.html</loc></url>
+  <url><loc>https://aloufilaw.com/commercial.html</loc></url>
+  <url><loc>https://aloufilaw.com/companies.html</loc></url>
+  <url><loc>https://aloufilaw.com/banking.html</loc></url>
+  <url><loc>https://aloufilaw.com/civil.html</loc></url>
+  <url><loc>https://aloufilaw.com/criminal.html</loc></url>
+  <url><loc>https://aloufilaw.com/cyber.html</loc></url>
+  <url><loc>https://aloufilaw.com/admin.html</loc></url>
+  <url><loc>https://aloufilaw.com/personal.html</loc></url>
+  <url><loc>https://aloufilaw.com/estates.html</loc></url>
+  <url><loc>https://aloufilaw.com/realestate.html</loc></url>
+  <url><loc>https://aloufilaw.com/labor.html</loc></url>
+  <url><loc>https://aloufilaw.com/medical.html</loc></url>
+  <url><loc>https://aloufilaw.com/government.html</loc></url>
+  <url><loc>https://aloufilaw.com/blog.html</loc></url>
+  <url><loc>https://aloufilaw.com/sitemap.html</loc></url>
+<url><loc>https://aloufilaw.com/privacy.html</loc></url>
+  <url><loc>https://aloufilaw.com/zakat-tax.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-consult.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-contracts.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-companies.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-claims.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-family.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-appeals.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-complaints.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-estates.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-realestate.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-elitigation.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-labor.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-criminal.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-civil.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-enforcement.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-realestate.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-personal.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-zakat-tax.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-commercial.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-consult.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-contracts.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-companies.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-claims.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-family.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-appeals.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-complaints.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-estates.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-realestate.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-elitigation.html</loc></url>
+  <url><loc>https://aloufilaw.com/srv-criminal.html</loc></url>
+  <url><loc>https://aloufilaw.com/en-srv-criminal.html</loc></url>
+  <url><loc>https://aloufilaw.com/articles-index.html</loc></url>
 </urlset>

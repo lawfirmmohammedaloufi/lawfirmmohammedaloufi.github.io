@@ -45,3 +45,21 @@ footer .wrap{align-items:center;gap:18px}
 .booking .office-icon{width:17px;height:17px}.booking .cta .office-icon{width:22px;height:22px}
 
 .office-info .site-map{font-weight:500;font-size:.95rem;color:#ead0a3;text-decoration:underline;text-underline-offset:4px}
+
+/* Reading and navigation on article and practice pages */
+.main>article,.main>.booking,.top .wrap,.bar .brand{min-inline-size:0;overflow-wrap:anywhere}
+.main>article>p:first-child:has(+section){color:#70481d;font-weight:600;font-size:1rem;margin-block-end:16px}
+.main>article section h2{font-size:clamp(1.25rem,2.1vw,1.55rem);line-height:1.6}
+.main>article .sources a{display:inline-block;min-height:44px;padding-block:6px;line-height:1.8}
+.main>article a[href^="articles-index.html#"]{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #d4bc99;border-radius:10px;font-size:1rem;font-weight:600;text-decoration:none;background:#faf4e9;line-height:1.75}
+.main>article a[href^="articles-index.html#"]:hover{background:#f1e5d1}
+main a:focus-visible,main summary:focus-visible{outline:3px solid #916632;outline-offset:3px}
+@media(max-width:790px){
+ .top h1{font-size:clamp(1.5rem,6.5vw,2rem);line-height:1.55;text-wrap:balance}
+ .top p,.main article{font-size:1.04rem;line-height:1.9}
+ .main article section+section{margin-top:22px;padding-top:20px}
+ .main article .sources{padding:16px}
+ .main article :is(ol,ul){padding-inline-start:21px}
+ .main article li+li{margin-block-start:6px}
+ .main .booking{margin-top:24px}
+}
