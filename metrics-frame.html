@@ -23,7 +23,9 @@
   window.addEventListener('message',e=>{
     if(e.source!==parent||e.origin!==location.origin||!consent())return;
     const method=e.data?.method;
-    if(['phone','whatsapp','email'].includes(method))tag('event','contact_click',{...info,send_to:id,method});
+    if(!['phone','whatsapp','email'].includes(method))return;
+    const placement=['intro','dock','floating','header','booking','contact','body'].includes(e.data?.placement)?e.data.placement:'body';
+    tag('event','contact_click',{...info,send_to:id,method,contact_position:placement,page_group:group,link_id:method+'_'+placement,transport_type:'beacon'});
   });
   const script=document.createElement('script');
   script.async=true;
