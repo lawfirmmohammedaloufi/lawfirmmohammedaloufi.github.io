@@ -318,12 +318,32 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 <section id="about">
   <div class="w">
     <h2>من نحن</h2>
-    <div class="duo">
-      <div class="card panel"><svg aria-hidden="true" class="ic"><use href="#i-scale"/></svg><h3>فلسفتنا في العمل</h3><p>نؤمن أننا شركاؤك في مسيرة تحقيق أهدافك، لذا نحن هنا لتلبية احتياجاتك من خلال خدماتنا القانونية.</p></div>
-      <div class="card panel"><svg aria-hidden="true" class="ic"><use href="#i-pen"/></svg><h3>رسالتنا</h3><p>أن نُساهم في ترسيخ مبادئ القانون فنقدم خدماتنا القانونية لشركاء نجاحنا بمهنية وكفاءة وخبرة عالية.</p></div>
+    <div class="ab-intro">
+      <h3>عن المكتب</h3>
+      <p>مكتب المحامي محمد سلوم العوفي للمحاماة والاستشارات القانونية مكتب سعودي مرخّص بترخيص رقم 461618، مقرّه المدينة المنورة، ويقدّم خدماته للأفراد والشركات في مختلف مناطق المملكة.</p>
+      <p>نجمع بين المعرفة الدقيقة بالأنظمة السعودية والخبرة العملية أمام المحاكم واللجان شبه القضائية والجهات الإدارية، لنقدّم لعملائنا حلولًا قانونية واضحة وقابلة للتنفيذ.</p>
+      <p>نلتزم بالسرية التامة وأخلاقيات المهنة في كل ما نقدّمه، ونؤمن أننا شركاء لعملائنا في تحقيق أهدافهم وحفظ حقوقهم.</p>
+    </div>
+    <div class="ab-grid">
+      <article class="ab-card"><span class="ab-tag">الرؤية</span><h3>أثر يبقى في ميدان العدالة</h3><p>أن يكون اسمنا مرادفًا للثقة في المدينة المنورة والمملكة، وعملنا معيارًا للتميّز، وخبرتنا سندًا لكل صاحب حق.</p></article>
+      <article class="ab-card"><span class="ab-tag">الرسالة</span><h3>خدمة قانونية بمهنية وكفاءة</h3><p>أن نُسهم في ترسيخ مبادئ القانون، ونقدّم لشركاء نجاحنا خدمات دقيقة وسريعة الاستجابة، بتواصل واضح يُبقيهم على اطلاع في كل مرحلة.</p></article>
+      <article class="ab-card"><span class="ab-tag">القيم</span><h3>مبادئ نلتزم بها</h3><ul><li><b>النزاهة:</b> نصدق عملاءنا القول ونعمل بشفافية.</li><li><b>الالتزام:</b> نتابع كل قضية حتى نهايتها.</li><li><b>السرية:</b> نحمي معلومات عملائنا ووثائقهم.</li><li><b>الجودة:</b> دقة في الصياغة والترافع.</li></ul></article>
     </div>
   </div>
 </section>
+<style>
+#about .ab-intro{max-width:780px;margin:34px auto 0;text-align:center}
+#about .ab-intro h3{font-size:clamp(22px,2.4vw,28px);color:var(--hd);margin:0 0 14px}
+#about .ab-intro p{margin:0 0 12px;font-size:clamp(16px,1.5vw,18px);line-height:1.95;color:var(--tx)}
+#about .ab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1100px;margin:40px auto 0}
+#about .ab-card{background:var(--p1,#fffdf9);border:1px solid var(--line,#e6d8c3);border-radius:18px;padding:clamp(22px,2.6vw,32px);text-align:start}
+#about .ab-tag{display:inline-block;padding:4px 14px;border-radius:999px;background:#efe4d3;color:#7a5a2c;font-size:14px;font-weight:700;margin-bottom:14px}
+#about .ab-card h3{font-size:clamp(19px,1.9vw,23px);color:var(--hd);margin:0 0 10px;line-height:1.5}
+#about .ab-card p{margin:0;color:var(--tx);line-height:1.9}
+#about .ab-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--tx);line-height:1.8}
+#about .ab-card li b{color:var(--hd)}
+@media(max-width:900px){#about .ab-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 <section id="why">
   <div class="w">
     <h2>لماذا تختارنا؟</h2>
