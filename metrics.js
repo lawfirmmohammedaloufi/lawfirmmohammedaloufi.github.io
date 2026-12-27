@@ -12,6 +12,11 @@
   const footer=document.querySelector('footer .office-info,footer .foot-links');
   if(footer&&!footer.querySelector('a[href="/privacy.html"]'))footer.append(privacyLink());
   if(!panel||!manage)return;
+  const note=panel.querySelector('p');
+  if(note&&document.documentElement.lang!=='en'){
+    note.querySelectorAll('a[href*="policies.google.com"]').forEach(x=>x.remove());
+    note.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=n.textContent.replace('ملفات ارتباط Google Analytics','ملفات الارتباط').replace(/\s+$/,'')});
+  }
   const policy=privacyLink();
   policy.style.cssText='color:inherit;text-decoration:underline;margin-inline-start:.6em';
   panel.querySelector('p')?.append(' ',policy);
