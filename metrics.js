@@ -11,6 +11,8 @@
   };
   const footer=document.querySelector('footer .office-info,footer .foot-links');
   if(footer&&!footer.querySelector('a[href="/privacy.html"]'))footer.append(privacyLink());
+  document.querySelectorAll('aside a,nav a').forEach(a=>a.childNodes.forEach(n=>{if(n.nodeType===3&&/وساعات العمل/.test(n.textContent))n.textContent=n.textContent.replace(/(الموقع|موقع المكتب) وساعات العمل/,'موقع المكتب')}));
+  document.querySelectorAll('.hrs,p.hours').forEach(x=>x.remove());
   if(!panel||!manage)return;
   const note=panel.querySelector('p');
   if(note){
