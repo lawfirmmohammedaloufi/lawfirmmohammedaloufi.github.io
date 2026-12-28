@@ -232,7 +232,7 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 </style>
 <style>
 #intro{position:relative;background:var(--bg);min-height:80svh;display:grid;align-content:center;text-align:center;isolation:isolate;overflow:hidden}
-#intro{background-image:radial-gradient(circle at 28px 24px,#a98a5560 1px,transparent 1.6px),radial-gradient(circle at 76px 67px,#a98a5550 1.3px,transparent 1.8px);background-size:143px 127px,167px 149px}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #intro .type{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;line-height:1.55;text-wrap:balance;overflow-wrap:anywhere}
 #intro .type::before,#intro .type>span{grid-area:1/1}
 #intro .type::before{content:attr(data-reserve);font-weight:700;visibility:hidden;padding-inline:6px}
@@ -632,7 +632,7 @@ html body #intro p.tag{max-width:64ch;font-size:clamp(18px,1.55vw,26px);line-hei
 <main id="main">
 <h1 class="sr">Law Office of Mohammed Sallom Aloufi – Law &amp; Legal Consultations</h1>
 <section id="intro" aria-label="Our professional services">
-  
+  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="w">
     <h2 class="sr">Our Professional Services</h2>
     <p class="type" aria-hidden="true" data-reserve="Administrative Cases (Board of Grievances)"><span><b id="typed">Settlement &amp; Litigation</b><span class="car"></span></span></p>
@@ -915,5 +915,15 @@ const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){link
 map.forEach((a,t)=>spy.observe(t));
 }</script>
 
+<script>
+/* rising dots */
+(()=>{const cv=document.getElementById('stars');if(!cv)return;const ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W=0,H=0,dots=[],raf=0,last=0;
+const draw=t=>{ctx.clearRect(0,0,W,H);for(const s of dots){ctx.globalAlpha=still?.85:.65+.35*Math.abs(Math.sin(t/1600+s.t));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill()}};
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;const d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#a98a55';
+dots=Array.from({length:Math.round(w*h/3200)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.4,s:Math.random()*.15+.04,t:Math.random()*6}));draw(0)};
+const loop=t=>{const k=last?Math.min((t-last)/16.7,3):1;last=t;for(const s of dots){s.y-=s.s*k;if(s.y<-2){s.y=H+2;s.x=Math.random()*W}}draw(t);raf=requestAnimationFrame(loop)};
+new ResizeObserver(size).observe(cv);size();
+if(!still)new IntersectionObserver(e=>{cancelAnimationFrame(raf);last=0;if(e[e.length-1].isIntersecting)raf=requestAnimationFrame(loop)}).observe(cv)})();
+</script>
 </body>
 </html>
