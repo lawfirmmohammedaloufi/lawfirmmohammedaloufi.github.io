@@ -355,7 +355,12 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 .acc figcaption{padding-top:14px;font-size:18px;font-weight:600;line-height:1.7}
 @media(max-width:820px){.acc{grid-template-columns:minmax(0,1fr)}}
 </style>
-<style>.acc.marq{direction:ltr;display:block;max-width:none;width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden;padding:6px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}.acc.marq .trk{display:flex;gap:var(--g,28px);width:max-content;direction:ltr;animation:accm var(--d,60s) linear infinite}.acc.marq figure{flex:0 0 500px;direction:rtl}.acc.marq .plate{height:190px}.acc.marq img{max-height:140px}@media(hover:hover) and (pointer:fine){.acc.marq:hover .trk{animation-play-state:paused}}@keyframes accm{to{transform:translate3d(calc(-50% - var(--g,28px)/2),0,0)}}@media(max-width:760px){.acc.marq{--g:18px}.acc.marq figure{flex-basis:240px}.acc.marq .plate{height:140px}.acc.marq figcaption{font-size:15px}}@media(prefers-reduced-motion:reduce){.acc.marq{-webkit-mask:none;mask:none}.acc.marq .trk{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.acc.marq .trk [aria-hidden]{display:none}}</style>
+<style>.acc.marq{--g:28px;position:relative;direction:ltr;display:block;max-width:none;width:100vw;height:190px;margin-inline:calc(50% - 50vw);overflow:hidden}
+.acc.marq::before,.acc.marq::after{content:"";position:absolute;inset-block:0;left:0;width:9%;z-index:2;pointer-events:none;background:linear-gradient(90deg,#f6f1e8,#f6f1e800)}
+.acc.marq::after{left:auto;right:0;transform:scaleX(-1)}
+.acc.marq figure{position:absolute;top:0;left:0;width:500px;direction:rtl;will-change:transform}
+.acc.marq .plate{height:190px}.acc.marq img{max-height:140px}
+@media(max-width:760px){.acc.marq{--g:18px;height:104px}.acc.marq figure{width:240px}}</style>
 <style>
 #clients{padding-bottom:0}
 #clients .clogo{display:block;height:clamp(74px,9vw,102px);color:#c9ae82;margin:0 auto 20px}
@@ -789,7 +794,16 @@ html body #intro p.tag{max-width:64ch;font-size:clamp(18px,1.55vw,26px);line-hei
     </div>
   </div>
 </section>
-<script>(()=>{const a=document.querySelector('#accreditations .acc');if(!a)return;const o=[...a.children];const t=document.createElement('div');t.className='trk';o.forEach(e=>t.appendChild(e));const w=matchMedia('(max-width:760px)').matches?258:528;const k=Math.max(1,Math.ceil(2200/(o.length*w)));const clone=()=>o.forEach(e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('img').forEach(i=>{i.alt='';i.loading='eager'});t.appendChild(c)});for(let i=1;i<k;i++)clone();const n=t.children.length;[...t.children].slice(0,n).forEach(e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('img').forEach(i=>{i.alt='';i.loading='eager'});t.appendChild(c)});t.style.setProperty('--d',Math.round(n*w/45)+'s');a.appendChild(t);a.classList.add('marq')})()</script>
+<script>(()=>{const a=document.querySelector('#accreditations .acc');if(!a||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+/* each card is its own small layer: one long moving strip leaves blank gaps in iOS Safari */
+const o=[...a.children];let f=[],step=0,off=0,last=0,raf=0,hold=false;
+a.querySelectorAll('img').forEach(i=>i.loading='eager');a.classList.add('marq');
+const place=()=>{const L=f.length*step;f.forEach((e,i)=>{e.style.transform='translate3d('+(((i*step-off)%L+L)%L-step).toFixed(2)+'px,0,0)'})};
+const fit=()=>{step=o[0].offsetWidth+(parseFloat(getComputedStyle(a).getPropertyValue('--g'))||28);const need=Math.ceil((a.clientWidth/step+1.2)/o.length)*o.length;f=[...a.children];while(f.length<need){for(const e of o){const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('img').alt='';a.appendChild(c)}f=[...a.children]}place()};
+const run=t=>{const d=last?Math.min(t-last,60):0;last=t;if(!hold){off=(off+d*(matchMedia('(max-width:760px)').matches?.095:.045))%(f.length*step);place()}raf=requestAnimationFrame(run)};
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){a.addEventListener('mouseenter',()=>hold=true);a.addEventListener('mouseleave',()=>hold=false)}
+fit();new ResizeObserver(fit).observe(a);
+new IntersectionObserver(e=>{cancelAnimationFrame(raf);last=0;if(e[e.length-1].isIntersecting)raf=requestAnimationFrame(run)},{rootMargin:'150px 0px'}).observe(a)})()</script>
 
 
 <section id="clients">
