@@ -237,10 +237,6 @@ nav a:hover{background:#f6efe4}nav a[aria-current]{background:#efe4d3}
 #intro .type::before,#intro .type>span{grid-area:1/1}
 #intro .type::before{content:attr(data-reserve);font-weight:700;visibility:hidden;padding-inline:6px}
 #intro .type .car{margin-inline-start:4px}
-#intro .visit-options{display:inline-flex;align-items:center;gap:12px;justify-content:center;min-height:46px;margin:12px 0 0;color:#621f21;text-decoration:none;font:700 1rem/1.7 Cairo,Tahoma,sans-serif}
-#intro .visit-options:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(225deg)}
-#intro .visit-options:hover{color:#754c1d}
-#intro .visit-options:focus-visible{outline:3px solid #8d642e;outline-offset:2px}
 #office-consent{font:400 15px/1.6 Tahoma,Arial,sans-serif}
 #office-consent p{margin:4px 0 10px}
 #office-consent button{min-height:44px;font:600 15px/1.5 Tahoma,Arial,sans-serif}
@@ -547,6 +543,19 @@ footer #office-preferences{display:flex;align-items:center;gap:8px;text-decorati
 #hdr .nb>.pbtn:hover,#hdr .hbtn:hover{background:rgba(255,253,249,.75)}
 #hdr .nb>.pbtn .fi,#hdr .hbtn svg{color:#521717}
 #hdr :is(a,button):focus-visible{outline-color:#521717}
+html body #intro{min-height:calc(100svh - 200px);padding-block:clamp(70px,8vw,120px)}
+html body #intro .w{width:100%;max-width:1320px}
+html body #intro .type{font-size:clamp(38px,4.7vw,80px);line-height:1.5}
+html body #intro p.tag{max-width:46ch;margin:clamp(18px,2.2vw,34px) auto 0;font-size:clamp(20px,1.9vw,31px);line-height:1.95;text-wrap:balance}
+@media(max-width:760px){
+html body #intro{min-height:calc(100svh - 245px);padding-block:52px}
+html body #intro .type{font-size:clamp(28px,8.4vw,38px)}
+html body #intro p.tag{font-size:18.5px;line-height:2}
+}
+html body #intro{padding-block:clamp(56px,6vw,96px)}
+html body #intro .type{font-size:clamp(34px,3.9vw,66px);line-height:1.35}
+html body #intro p.tag{max-width:64ch;font-size:clamp(18px,1.55vw,26px);line-height:1.8}
+@media(max-width:760px){html body #intro{padding-block:36px 64px}html body #intro .type{font-size:clamp(26px,7.6vw,34px)}html body #intro p.tag{font-size:17px;line-height:1.75}}
 </style>
 </head>
 <body class="office-home">
@@ -627,8 +636,7 @@ footer #office-preferences{display:flex;align-items:center;gap:8px;text-decorati
   <div class="w">
     <h2 class="sr">Our Professional Services</h2>
     <p class="type" aria-hidden="true" data-reserve="Administrative Cases (Board of Grievances)"><span><b id="typed">Settlement &amp; Litigation</b><span class="car"></span></span></p>
-    <p class="tag">Our Madinah office advises individuals and businesses, reviews contracts and represents clients before the Saudi courts.</p>
-    <a class="visit-options" href="en-srv-consult.html">Explore consultation options</a>
+    <p class="tag">Become one of our partners, and together we will open up wide horizons of legal solutions that manage your business and protect your rights, with expertise grounded in the highest professional standards.</p>
   </div>
 </section>
 
