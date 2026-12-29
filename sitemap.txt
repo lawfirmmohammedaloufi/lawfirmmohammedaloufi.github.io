@@ -1799,6 +1799,12 @@ https://aloufilaw.com/postal-biz-delegate.html
 https://aloufilaw.com/postal-biz-audit.html
 https://aloufilaw.com/postal-biz-fee.html
 https://aloufilaw.com/postal-biz-branch.html
+https://aloufilaw.com/voyage-before-loading.html
+https://aloufilaw.com/voyage-unused-hold.html
+https://aloufilaw.com/voyage-third-party-hold.html
+https://aloufilaw.com/voyage-early-discharge.html
+https://aloufilaw.com/voyage-temporary-barrier.html
+https://aloufilaw.com/voyage-after-laytime.html
 https://aloufilaw.com/ferry-heirs.html
 https://aloufilaw.com/ferry-expiration.html
 https://aloufilaw.com/ferry-assignment.html
