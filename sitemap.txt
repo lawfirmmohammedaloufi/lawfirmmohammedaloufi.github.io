@@ -1799,6 +1799,16 @@ https://aloufilaw.com/postal-biz-delegate.html
 https://aloufilaw.com/postal-biz-audit.html
 https://aloufilaw.com/postal-biz-fee.html
 https://aloufilaw.com/postal-biz-branch.html
+https://aloufilaw.com/build-expiry.html
+https://aloufilaw.com/build-pause.html
+https://aloufilaw.com/build-cancel.html
+https://aloufilaw.com/build-deadline.html
+https://aloufilaw.com/build-soil.html
+https://aloufilaw.com/build-identity.html
+https://aloufilaw.com/build-review.html
+https://aloufilaw.com/build-reports.html
+https://aloufilaw.com/build-utility.html
+https://aloufilaw.com/build-changes.html
 https://aloufilaw.com/baladi-preliminary.html
 https://aloufilaw.com/baladi-transfer.html
 https://aloufilaw.com/baladi-expand.html
